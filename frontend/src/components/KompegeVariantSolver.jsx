@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import RateLimitNotice from './RateLimitNotice';
+import UnlimitedAccessControl from './UnlimitedAccessControl';
 import { Input, Button, Card } from './ui';
 import {
     getRetryAfterSeconds,
     useRateLimit,
 } from '../hooks/useRateLimit';
+import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 
 const KompegeVariantSolver = () => {
     const [variantId, setVariantId] = useState('');
@@ -12,10 +14,21 @@ const KompegeVariantSolver = () => {
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [rateLimitSeconds, setRateLimitSeconds] = useRateLimit();
+    const {
+        password,
+        setPassword,
+        isOpen,
+        toggle,
+        hasPassword,
+        getRequestHeaders,
+        handleRateLimit,
+        handleSuccess,
+        rateLimitMessage,
+    } = useUnlimitedAccess(rateLimitSeconds);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (rateLimitSeconds > 0) {
+        if (rateLimitSeconds > 0 && !hasPassword) {
             return;
         }
 
@@ -29,13 +42,22 @@ const KompegeVariantSolver = () => {
 
         setIsLoading(true);
         try {
-            const response = await fetch(`/api/kompege/variants/${encodeURIComponent(variantId.trim())}`);
+            const response = await fetch(
+                `/api/kompege/variants/${encodeURIComponent(variantId.trim())}`,
+                {
+                    headers: getRequestHeaders(),
+                },
+            );
 
             if (response.status === 429) {
                 const errData = await response.json().catch(() => ({}));
                 setRateLimitSeconds(getRetryAfterSeconds(response, errData));
+                handleRateLimit();
                 return;
             }
+
+            setRateLimitSeconds(0);
+            handleSuccess();
 
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
@@ -77,13 +99,23 @@ const KompegeVariantSolver = () => {
                 <Button
                     type="submit"
                     isLoading={isLoading}
-                    disabled={isLoading || rateLimitSeconds > 0}
+                    disabled={isLoading || (rateLimitSeconds > 0 && !hasPassword)}
                 >
                     Получить ответы
                 </Button>
+                <UnlimitedAccessControl
+                    inputId="kompege-unlimited-password"
+                    isOpen={isOpen}
+                    onToggle={toggle}
+                    password={password}
+                    onPasswordChange={setPassword}
+                />
             </form>
 
-            <RateLimitNotice secondsLeft={rateLimitSeconds} />
+            <RateLimitNotice
+                secondsLeft={rateLimitSeconds}
+                message={rateLimitMessage}
+            />
 
             {variantData && (
                 <div className="result-container fade-in">

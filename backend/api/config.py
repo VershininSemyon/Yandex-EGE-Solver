@@ -35,6 +35,7 @@ class Settings(BaseSettings):
 
     RATE_LIMIT_REQUESTS_LIMIT: int = 1
     RATE_LIMIT_WINDOW_SECONDS: int = 3600
+    RATE_LIMIT_SKIP_PASSWORD: str = ""
 
     REDIS_HOST: str = "localhost"
     REDIS_PASSWORD: str

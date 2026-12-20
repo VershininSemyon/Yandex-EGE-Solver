@@ -317,6 +317,26 @@ body {
     cursor: not-allowed;
 }
 
+.btn-secondary {
+    background: var(--card-bg);
+    color: var(--primary);
+
+    border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--primary-hover);
+
+    border-color: var(--primary-hover);
+}
+
+.unlimited-access {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 /* =========================
    Spinner
    ========================= */
@@ -494,6 +514,15 @@ body {
     font-weight: 700;
 
     margin-bottom: 0.25rem;
+}
+
+.rate-limit-message {
+    color: var(--error);
+    font-weight: 700;
+
+    margin-bottom: 0.25rem;
+
+    overflow-wrap: break-word;
 }
 
 .rate-limit-countdown {

@@ -16,7 +16,7 @@ const pluralize = (value, one, few, many) => {
     return many;
 };
 
-const RateLimitNotice = ({ secondsLeft }) => {
+const RateLimitNotice = ({ secondsLeft, message }) => {
     if (secondsLeft <= 0) {
         return null;
     }
@@ -38,6 +38,11 @@ const RateLimitNotice = ({ secondsLeft }) => {
                 <p className="rate-limit-title">
                     Можно только 1 запрос в час.
                 </p>
+                {message && (
+                    <p className="rate-limit-message">
+                        {message}
+                    </p>
+                )}
                 <p className="rate-limit-countdown">
                     Следующий запрос через {minutes} {minutesLabel}{' '}
                     {seconds} {secondsLabel}

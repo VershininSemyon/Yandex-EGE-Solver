@@ -31,7 +31,8 @@ app.add_middleware(
         "/openapi.json",
         "/docs",
         "/redoc",
-    ]
+    ],
+    skip_password=settings.RATE_LIMIT_SKIP_PASSWORD,
 )
 
 if settings.CORS_ORIGINS:

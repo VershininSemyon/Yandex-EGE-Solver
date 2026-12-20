@@ -1,3 +1,4 @@
+import hmac
 import logging
 
 from fastapi import Request, status
@@ -15,13 +16,15 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         app,
         requests_limit: int,
         window_seconds: int,
-        excluded_routes: list[str] | None = None
+        excluded_routes: list[str] | None = None,
+        skip_password: str = "",
     ):
         super().__init__(app)
         self.cache = RedisCacheBackend()
         self.requests_limit = requests_limit
         self.window_seconds = window_seconds
         self.excluded_routes = excluded_routes or []
+        self.skip_password = skip_password
 
     async def dispatch(self, request: Request, call_next):
         if any(
@@ -29,6 +32,16 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             for route in self.excluded_routes
         ):
             return await call_next(request)
+
+        if self.skip_password:
+            provided_password = request.headers.get(
+                "X-Rate-Limit-Skip-Password"
+            )
+            if provided_password is not None and hmac.compare_digest(
+                provided_password.encode("utf-8"),
+                self.skip_password.encode("utf-8"),
+            ):
+                return await call_next(request)
 
         client_ip = request.headers.get("X-Real-IP")
         if not client_ip:
