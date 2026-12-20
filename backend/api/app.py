@@ -26,15 +26,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-skip_password = settings.RATE_LIMIT_SKIP_PASSWORD.strip()
-if skip_password:
-    logger.info("Rate limit bypass is enabled")
-else:
-    logger.warning(
-        "RATE_LIMIT_SKIP_PASSWORD is not configured; "
-        "rate limit bypass is disabled"
-    )
-
 app.add_middleware(
     RateLimitMiddleware,
     requests_limit=settings.RATE_LIMIT_REQUESTS_LIMIT,
@@ -44,7 +35,7 @@ app.add_middleware(
         "/docs",
         "/redoc",
     ],
-    skip_password=skip_password,
+    skip_password=settings.RATE_LIMIT_SKIP_PASSWORD.strip(),
 )
 
 if settings.CORS_ORIGINS:
@@ -75,7 +66,7 @@ async def get_yandex_variant(variant_id: UUID):
                 for task in variant.tasks
             ],
         }
-    except Exception:  # noqa: BLE001
+    except Exception:
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 
@@ -96,7 +87,7 @@ async def get_kompege_variant(variant_id: str):
                 for i, task in enumerate(variant.tasks, 1)
             ],
         }
-    except Exception:  # noqa: BLE001
+    except Exception:
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 
