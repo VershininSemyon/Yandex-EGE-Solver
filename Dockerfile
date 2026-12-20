@@ -45,7 +45,13 @@ RUN printf '%s\n' \
     '  . /app/backend/.env' \
     '  set +a' \
     'fi' \
-    'exec /opt/redis/ld-musl-*.so.1 --library-path /opt/redis /opt/redis/redis-server --bind 127.0.0.1 --port "${REDIS_PORT:-6379}" --requirepass "${REDIS_PASSWORD:-redis}" --save "" --appendonly no' \
+    'if [ -f /etc/secrets/.env ]; then' \
+    '  set -a' \
+    '  . /etc/secrets/.env' \
+    '  set +a' \
+    'fi' \
+    ': "${REDIS_PASSWORD:?REDIS_PASSWORD is required. Provide it via /etc/secrets/.env or /app/backend/.env}"' \
+    'exec /opt/redis/ld-musl-*.so.1 --library-path /opt/redis /opt/redis/redis-server --bind 127.0.0.1 --port "${REDIS_PORT:-6379}" --requirepass "$REDIS_PASSWORD" --save "" --appendonly no' \
     > /usr/local/bin/redis-start \
     && chmod +x /usr/local/bin/redis-start
 
