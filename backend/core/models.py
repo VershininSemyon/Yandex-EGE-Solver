@@ -1,0 +1,122 @@
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+
+
+@dataclass
+class YandexVariantTask:
+    number: int
+    task_id: str
+    answers: tuple[str, ...]
+
+    @classmethod
+    def from_raw(cls, raw: dict, number: int) -> YandexVariantTask:
+        markup = raw.get("markup", {})
+        layout = markup.get("answer_control_layout", [])
+
+        answers: list[str] = []
+
+        for block in layout:
+            if block.get("kind") != "marker":
+                continue
+
+            value = block.get("content", {}).get("correct_answers")
+
+            if value is None:
+                continue
+
+            if isinstance(value, list):
+                answers.extend(str(v) for v in value)
+            else:
+                answers.append(str(value))
+
+        return cls(
+            number=number,
+            task_id=raw.get("task_id", ""),
+            answers=tuple(answers),
+        )
+
+
+@dataclass
+class YandexVariant:
+    variant_id: str
+    title: str
+    tasks: tuple[YandexVariantTask, ...]
+
+    @classmethod
+    def from_raw(cls, raw: dict, variant_id: str) -> YandexVariant:
+        tasks = tuple(
+            YandexVariantTask.from_raw(task, number)
+            for number, task in enumerate(raw.get("tasks", []), start=1)
+        )
+
+        return cls(
+            variant_id=variant_id,
+            title=raw.get("title", ""),
+            tasks=tasks,
+        )
+
+
+class KompegeDifficultyLevelEnum(Enum):
+    EASY = 0
+    MEDIUM = 1
+    HARD = 2
+    GROB = 3
+
+
+@dataclass
+class KompegeTask:
+    system_uuid: str | None
+    ege_number: int | None
+    task_id: int | None
+    comment: str | None
+    text: str
+    key: str | None
+    difficulty: KompegeDifficultyLevelEnum
+
+    @classmethod
+    def from_raw(cls, raw: dict) -> KompegeTask:
+        text = raw.get("text")
+
+        return cls(
+            system_uuid=raw.get("id"),
+            ege_number=raw.get("number"),
+            task_id=raw.get("taskId"),
+            comment=raw.get("comment"),
+            text=f"""
+                <!DOCTYPE html>
+                <html lang="en">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>Document</title>
+                    </head>
+                    <body>
+                        {text}
+                    </body>
+                </html>
+            """,
+            key=raw.get("key"),
+            difficulty=KompegeDifficultyLevelEnum(raw.get("difficulty")),
+        )
+
+
+@dataclass
+class KompegeVariant:
+    description: str
+    tasks: list[KompegeTask]
+
+    @classmethod
+    def from_raw(cls, raw: dict) -> KompegeVariant:
+        tasks = [
+            KompegeTask.from_raw(task)
+            for task in raw.get("tasks", [])
+            if task.get("id") is not None
+        ]
+
+        return cls(
+            description=raw.get("description", ""),
+            tasks=tasks,
+        )

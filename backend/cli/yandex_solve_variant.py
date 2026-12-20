@@ -1,44 +1,27 @@
-
 import asyncio
 import sys
 
-from src.fetchers import YandexTaskFetcher
-from src.http import YandexClient
-from src.parsers import YandexVariantParser
-from src.services import YandexVariantSolverService
-from src.settings import Config, setup_logging
+from core.http import YandexHttpClient
+from core.services import YandexVariantSolverService
+from core.settings import setup_logging
 
 
 async def main(variant_id: str) -> None:
-    config = Config()
-    setup_logging(config.log_file)
+    setup_logging()
 
-    client = YandexClient(config)
+    service = YandexVariantSolverService(client=YandexHttpClient())
+    variant = await service.solve(variant_id)
 
-    try:
-        fetcher = YandexTaskFetcher(client, config)
-        parser = YandexVariantParser()
+    print(f"Вариант: {variant.variant_id}")
+    print()
 
-        service = YandexVariantSolverService(
-            fetcher=fetcher,
-            parser=parser,
+    for task in variant.tasks:
+        answers = ", ".join(task.answers)
+
+        print(
+            f"{task.number}. "
+            f"{answers or 'Ответ не найден'}"
         )
-
-        variant = await service.solve(variant_id)
-
-        print(f"Вариант: {variant.variant_id}")
-        print()
-
-        for task in variant.tasks:
-            answers = ", ".join(task.answers)
-
-            print(
-                f"{task.number}. "
-                f"{answers or 'Ответ не найден'}"
-            )
-
-    finally:
-        await client.close()
 
 
 if __name__ == "__main__":
