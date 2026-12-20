@@ -1,18 +1,21 @@
+import logging
 from contextlib import asynccontextmanager
 from uuid import UUID
 
 import uvicorn
-from core.http import KompegeHttpClient, YandexHttpClient
-from core.services import (
-    KompegeVariantSolverService,
-    YandexVariantSolverService,
-)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
+from core.http import KompegeHttpClient, YandexHttpClient
+from core.services import (
+    KompegeVariantSolverService,
+    YandexVariantSolverService,
+)
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -23,6 +26,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+skip_password = settings.RATE_LIMIT_SKIP_PASSWORD.strip()
+if skip_password:
+    logger.info("Rate limit bypass is enabled")
+else:
+    logger.warning(
+        "RATE_LIMIT_SKIP_PASSWORD is not configured; "
+        "rate limit bypass is disabled"
+    )
+
 app.add_middleware(
     RateLimitMiddleware,
     requests_limit=settings.RATE_LIMIT_REQUESTS_LIMIT,
@@ -32,7 +44,7 @@ app.add_middleware(
         "/docs",
         "/redoc",
     ],
-    skip_password=settings.RATE_LIMIT_SKIP_PASSWORD,
+    skip_password=skip_password,
 )
 
 if settings.CORS_ORIGINS:
@@ -63,7 +75,7 @@ async def get_yandex_variant(variant_id: UUID):
                 for task in variant.tasks
             ],
         }
-    except Exception:
+    except Exception:  # noqa: BLE001
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 
@@ -84,7 +96,7 @@ async def get_kompege_variant(variant_id: str):
                 for i, task in enumerate(variant.tasks, 1)
             ],
         }
-    except Exception:
+    except Exception:  # noqa: BLE001
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 

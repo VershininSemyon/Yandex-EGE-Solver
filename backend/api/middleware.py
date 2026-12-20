@@ -24,7 +24,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self.requests_limit = requests_limit
         self.window_seconds = window_seconds
         self.excluded_routes = excluded_routes or []
-        self.skip_password = skip_password
+        self.skip_password = skip_password.strip()
 
     async def dispatch(self, request: Request, call_next):
         if any(
