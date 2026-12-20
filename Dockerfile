@@ -40,15 +40,20 @@ COPY --from=redis /redis/ /opt/redis/
 
 RUN printf '%s\n' \
     '#!/bin/sh' \
-    'if [ -f /app/backend/.env ]; then' \
-    '  set -a' \
-    '  . /app/backend/.env' \
-    '  set +a' \
-    'fi' \
     'if [ -f /etc/secrets/.env ]; then' \
+    '  ENV_FILE=/etc/secrets/.env' \
+    'elif [ -f /app/backend/.env ]; then' \
+    '  ENV_FILE=/app/backend/.env' \
+    'else' \
+    '  ENV_FILE=' \
+    'fi' \
+    'if [ -n "$ENV_FILE" ]; then' \
+    '  ENV_FILE_LF="$(mktemp)"' \
+    '  tr -d "\r" < "$ENV_FILE" > "$ENV_FILE_LF"' \
     '  set -a' \
-    '  . /etc/secrets/.env' \
+    '  . "$ENV_FILE_LF"' \
     '  set +a' \
+    '  rm -f "$ENV_FILE_LF"' \
     'fi' \
     ': "${REDIS_PASSWORD:?REDIS_PASSWORD is required. Provide it via /etc/secrets/.env or /app/backend/.env}"' \
     'exec /opt/redis/ld-musl-*.so.1 --library-path /opt/redis /opt/redis/redis-server --bind 127.0.0.1 --port "${REDIS_PORT:-6379}" --requirepass "$REDIS_PASSWORD" --save "" --appendonly no' \
