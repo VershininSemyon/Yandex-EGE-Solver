@@ -21,8 +21,11 @@ class RedisManager:
 
     async def connect(self) -> None:
         if self._client is None:
-            self._client = asyncio.from_url(
-                settings.redis_url,
+            self._client = asyncio.Redis(
+                host=settings.REDIS_HOST,
+                port=settings.REDIS_PORT,
+                password=settings.REDIS_PASSWORD,
+                db=0,
                 decode_responses=True,
                 max_connections=50,
             )
