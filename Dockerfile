@@ -14,6 +14,17 @@ RUN uv sync --frozen --no-install-project --no-dev
 COPY backend/ ./
 RUN uv sync --no-dev
 
+FROM redis:8.0-alpine AS redis
+
+RUN mkdir -p /redis \
+    && cp /usr/local/bin/redis-server /redis/ \
+    && cp -L /lib/ld-musl-*.so.1 \
+             /usr/lib/libssl.so.3 \
+             /usr/lib/libcrypto.so.3 \
+             /usr/lib/libstdc++.so.6 \
+             /usr/lib/libgcc_s.so.1 \
+             /redis/
+
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y \
@@ -25,6 +36,18 @@ RUN apt-get update && apt-get install -y \
     && mkdir -p /var/log/supervisor /var/log/nginx
 
 COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html
+COPY --from=redis /redis/ /opt/redis/
+
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'if [ -f /app/backend/.env ]; then' \
+    '  set -a' \
+    '  . /app/backend/.env' \
+    '  set +a' \
+    'fi' \
+    'exec /opt/redis/ld-musl-*.so.1 --library-path /opt/redis /opt/redis/redis-server --bind 127.0.0.1 --port "${REDIS_PORT:-6379}" --requirepass "${REDIS_PASSWORD:-redis}" --save "" --appendonly no' \
+    > /usr/local/bin/redis-start \
+    && chmod +x /usr/local/bin/redis-start
 
 WORKDIR /app/backend
 COPY --from=backend-build /app/backend/.venv /app/backend/.venv

@@ -1,17 +1,38 @@
+from contextlib import asynccontextmanager
 from uuid import UUID
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-
-from api.config import settings
 from core.http import KompegeHttpClient, YandexHttpClient
 from core.services import (
     KompegeVariantSolverService,
     YandexVariantSolverService,
 )
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
+from api.config import settings
+from api.middleware import RateLimitMiddleware
+from api.redis_manager import redis_manager
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await redis_manager.connect()
+    yield
+    await redis_manager.disconnect()
+
+app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    RateLimitMiddleware,
+    requests_limit=settings.RATE_LIMIT_REQUESTS_LIMIT,
+    window_seconds=settings.RATE_LIMIT_WINDOW_SECONDS,
+    excluded_routes=[
+        "/openapi.json",
+        "/docs",
+        "/redoc",
+    ]
+)
 
 if settings.CORS_ORIGINS:
     app.add_middleware(

@@ -1,8 +1,6 @@
 
 .git
 .gitignore
-.env
-backend/.env
 frontend/node_modules
 backend/.venv
 __pycache__

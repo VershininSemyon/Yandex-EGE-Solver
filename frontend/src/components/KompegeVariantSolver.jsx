@@ -1,15 +1,24 @@
-
 import { useState } from 'react';
+import RateLimitNotice from './RateLimitNotice';
 import { Input, Button, Card } from './ui';
+import {
+    getRetryAfterSeconds,
+    useRateLimit,
+} from '../hooks/useRateLimit';
 
 const KompegeVariantSolver = () => {
     const [variantId, setVariantId] = useState('');
     const [variantData, setVariantData] = useState(null);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [rateLimitSeconds, setRateLimitSeconds] = useRateLimit();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (rateLimitSeconds > 0) {
+            return;
+        }
+
         setError('');
         setVariantData(null);
 
@@ -21,13 +30,19 @@ const KompegeVariantSolver = () => {
         setIsLoading(true);
         try {
             const response = await fetch(`/api/kompege/variants/${encodeURIComponent(variantId.trim())}`);
-            
+
+            if (response.status === 429) {
+                const errData = await response.json().catch(() => ({}));
+                setRateLimitSeconds(getRetryAfterSeconds(response, errData));
+                return;
+            }
+
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
                 let errorMsg = 'Не удалось получить вариант';
                 if (errData.detail) {
-                    errorMsg = Array.isArray(errData.detail) 
-                        ? errData.detail.map(e => e.msg).join(', ') 
+                    errorMsg = Array.isArray(errData.detail)
+                        ? errData.detail.map(error => error.msg).join(', ')
                         : errData.detail;
                 }
                 throw new Error(errorMsg);
@@ -48,7 +63,7 @@ const KompegeVariantSolver = () => {
             <p className="text-muted">
                 Введите ID варианта с сайта Kompege, чтобы получить готовые ответы на все задания.
             </p>
-            
+
             <form onSubmit={handleSubmit} className="form">
                 <Input
                     id="kompege-variant-id"
@@ -59,10 +74,16 @@ const KompegeVariantSolver = () => {
                     onChange={(e) => setVariantId(e.target.value)}
                     error={error && !variantData ? error : ''}
                 />
-                <Button type="submit" isLoading={isLoading}>
+                <Button
+                    type="submit"
+                    isLoading={isLoading}
+                    disabled={isLoading || rateLimitSeconds > 0}
+                >
                     Получить ответы
                 </Button>
             </form>
+
+            <RateLimitNotice secondsLeft={rateLimitSeconds} />
 
             {variantData && (
                 <div className="result-container fade-in">

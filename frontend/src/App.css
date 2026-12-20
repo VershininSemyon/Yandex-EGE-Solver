@@ -456,6 +456,54 @@ body {
 }
 
 /* =========================
+   Rate Limit
+   ========================= */
+
+.rate-limit-notice {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    background: rgba(239, 68, 68, 0.07);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+.rate-limit-image {
+    display: block;
+
+    width: 100%;
+    max-width: 320px;
+
+    border-radius: 8px;
+}
+
+.rate-limit-text {
+    min-width: 0;
+}
+
+.rate-limit-title {
+    color: var(--error);
+    font-weight: 700;
+
+    margin-bottom: 0.25rem;
+}
+
+.rate-limit-countdown {
+    color: var(--text-main);
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+/* =========================
    Footer
    ========================= */
 
