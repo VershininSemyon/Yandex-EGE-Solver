@@ -9,14 +9,14 @@ from enum import Enum
 class YandexVariantTask:
     number: int
     task_id: str
-    answers: tuple[str, ...]
+    answers: tuple[str]
 
     @classmethod
     def from_raw(cls, raw: dict, number: int) -> YandexVariantTask:
         markup = raw.get("markup", {})
         layout = markup.get("answer_control_layout", [])
 
-        answers: list[str] = []
+        answers = []
 
         for block in layout:
             if block.get("kind") != "marker":
@@ -43,7 +43,7 @@ class YandexVariantTask:
 class YandexVariant:
     variant_id: str
     title: str
-    tasks: tuple[YandexVariantTask, ...]
+    tasks: tuple[YandexVariantTask]
 
     @classmethod
     def from_raw(cls, raw: dict, variant_id: str) -> YandexVariant:
@@ -69,11 +69,11 @@ class KompegeDifficultyLevelEnum(Enum):
 @dataclass
 class KompegeTask:
     system_uuid: str | None
-    ege_number: int | None
-    task_id: int | None
+    ege_number: int
+    task_id: int
     comment: str | None
     text: str
-    key: str | None
+    key: str
     difficulty: KompegeDifficultyLevelEnum
 
     @classmethod
@@ -113,7 +113,6 @@ class KompegeVariant:
         tasks = [
             KompegeTask.from_raw(task)
             for task in raw.get("tasks", [])
-            if task.get("id") is not None
         ]
 
         return cls(

@@ -3,17 +3,17 @@ from contextlib import asynccontextmanager
 from uuid import UUID
 
 import uvicorn
+from core.http import KompegeHttpClient, YandexHttpClient
+from core.services import (
+    KompegeVariantSolverService,
+    YandexVariantSolverService,
+)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
-from core.http import KompegeHttpClient, YandexHttpClient
-from core.services import (
-    KompegeVariantSolverService,
-    YandexVariantSolverService,
-)
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +34,7 @@ app.add_middleware(
         "/openapi.json",
         "/docs",
         "/redoc",
+        "/health"
     ],
     skip_password=settings.RATE_LIMIT_SKIP_PASSWORD.strip(),
 )
@@ -46,6 +47,12 @@ if settings.CORS_ORIGINS:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+
+
+@app.get("/health")
+async def health_check() -> dict:
+    return {"status": "ok"}
 
 
 @app.get("/yandex/variants/{variant_id}")

@@ -2,17 +2,19 @@
 import { useState } from 'react';
 import YandexVariantSolver from './components/YandexVariantSolver';
 import KompegeVariantSolver from './components/KompegeVariantSolver';
+import { useBackendHealth } from './hooks/useBackendHealth';
 import './App.css';
 
 function App() {
     const [activeTab, setActiveTab] = useState('yandex-variant');
+    const isBackendAvailable = useBackendHealth();
 
     const renderContent = () => {
         switch (activeTab) {
             case 'yandex-variant':
-                return <YandexVariantSolver />;
+                return <YandexVariantSolver isBackendAvailable={isBackendAvailable} />;
             case 'kompege-variant':
-                return <KompegeVariantSolver />;
+                return <KompegeVariantSolver isBackendAvailable={isBackendAvailable} />;
             default:
                 return null;
         }
@@ -44,6 +46,19 @@ function App() {
                     Kompege Вариант
                 </button>
             </nav>
+
+            <div
+                className={`backend-status ${
+                    isBackendAvailable
+                        ? 'backend-status-available'
+                        : 'backend-status-unavailable'
+                }`}
+                role="status"
+            >
+                {isBackendAvailable
+                    ? 'Бэкенд доступен, и вы можете делать запросы.'
+                    : 'Бэкенд пока не запустился. Ожидаем запуск...'}
+            </div>
 
             <main className="content">
                 {renderContent()}

@@ -8,7 +8,7 @@ import {
 } from '../hooks/useRateLimit';
 import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 
-const KompegeVariantSolver = () => {
+const KompegeVariantSolver = ({ isBackendAvailable }) => {
     const [variantId, setVariantId] = useState('');
     const [variantData, setVariantData] = useState(null);
     const [error, setError] = useState('');
@@ -28,6 +28,9 @@ const KompegeVariantSolver = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!isBackendAvailable) {
+            return;
+        }
         if (rateLimitSeconds > 0 && !hasPassword) {
             return;
         }
@@ -99,7 +102,11 @@ const KompegeVariantSolver = () => {
                 <Button
                     type="submit"
                     isLoading={isLoading}
-                    disabled={isLoading || (rateLimitSeconds > 0 && !hasPassword)}
+                    disabled={
+                        isLoading
+                        || !isBackendAvailable
+                        || (rateLimitSeconds > 0 && !hasPassword)
+                    }
                 >
                     Получить ответы
                 </Button>

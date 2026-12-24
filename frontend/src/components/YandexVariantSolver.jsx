@@ -8,7 +8,7 @@ import {
 } from '../hooks/useRateLimit';
 import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 
-const YandexVariantSolver = () => {
+const YandexVariantSolver = ({ isBackendAvailable }) => {
     const [variantId, setVariantId] = useState('');
     const [variantData, setVariantData] = useState(null);
     const [error, setError] = useState('');
@@ -28,6 +28,9 @@ const YandexVariantSolver = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!isBackendAvailable) {
+            return;
+        }
         if (rateLimitSeconds > 0 && !hasPassword) {
             return;
         }
@@ -87,7 +90,11 @@ const YandexVariantSolver = () => {
                 <Button
                     type="submit"
                     isLoading={isLoading}
-                    disabled={isLoading || (rateLimitSeconds > 0 && !hasPassword)}
+                    disabled={
+                        isLoading
+                        || !isBackendAvailable
+                        || (rateLimitSeconds > 0 && !hasPassword)
+                    }
                 >
                     Получить ответы
                 </Button>
