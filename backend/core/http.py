@@ -5,6 +5,8 @@ from typing import Any
 
 import aiohttp
 
+from core.exceptions import InvalidVariantIdError
+
 logger = logging.getLogger(__name__)
 
 
@@ -41,7 +43,11 @@ class AiohttpClient(BaseHttpClient):
             headers=headers,
             params=query_params,
         ) as response:
-            response.raise_for_status()
+            if response.status == 404:
+                raise InvalidVariantIdError
+            else:
+                response.raise_for_status()
+
             return await response.json()
 
     async def _post(

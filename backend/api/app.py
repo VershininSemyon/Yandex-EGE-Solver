@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from uuid import UUID
 
 import uvicorn
+from core.exceptions import InvalidVariantIdError
 from core.http import KompegeHttpClient, YandexHttpClient
 from core.services import (
     KompegeVariantSolverService,
@@ -73,7 +74,7 @@ async def get_yandex_variant(variant_id: UUID):
                 for task in variant.tasks
             ],
         }
-    except Exception:
+    except InvalidVariantIdError:
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 
@@ -94,7 +95,7 @@ async def get_kompege_variant(variant_id: str):
                 for i, task in enumerate(variant.tasks, 1)
             ],
         }
-    except Exception:
+    except InvalidVariantIdError:
         raise HTTPException(status_code=400, detail="Неверный id варианта")
 
 
