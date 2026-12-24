@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+import logging
+
 
 
 @dataclass
@@ -13,6 +15,8 @@ class YandexVariantTask:
 
     @classmethod
     def from_raw(cls, raw: dict, number: int) -> YandexVariantTask:
+        logging.critical(raw)
+    
         markup = raw.get("markup", {})
         layout = markup.get("answer_control_layout", [])
 
