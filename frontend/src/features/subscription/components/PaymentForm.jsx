@@ -131,10 +131,6 @@ export const PaymentForm = ({ onSuccess }) => {
             <Button type="submit">
                 Оплатить 2027 ₽
             </Button>
-
-            <p className="payment-disclaimer">
-                Это демонстрационная оплата: данные карты никуда не отправляются.
-            </p>
         </form>
     );
 };

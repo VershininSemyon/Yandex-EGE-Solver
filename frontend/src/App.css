@@ -540,12 +540,6 @@ body {
     gap: 1rem;
 }
 
-.payment-disclaimer {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    text-align: center;
-}
-
 .payment-success {
     display: flex;
     flex-direction: column;
