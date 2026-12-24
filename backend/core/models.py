@@ -66,6 +66,7 @@ class KompegeDifficultyLevelEnum(Enum):
     GROB = 3
 
 
+
 @dataclass
 class KompegeTask:
     system_uuid: str | None
@@ -110,10 +111,21 @@ class KompegeVariant:
 
     @classmethod
     def from_raw(cls, raw: dict) -> KompegeVariant:
-        tasks = [
-            KompegeTask.from_raw(task)
-            for task in raw.get("tasks", [])
-        ]
+        tasks = []
+
+        for task in raw.get("tasks", []):
+            if task.get("id") is None:
+                continue
+
+            tasks.append(KompegeTask.from_raw(task))
+
+            for subtask in task.get("subTask"):
+                tasks.append(KompegeTask.from_raw({
+                    **subtask,
+                    "system_uuid": task.get("id"),
+                    "comment": task.get("comment"),
+                    "difficulty": task.get("difficulty")
+                }))
 
         return cls(
             description=raw.get("description", ""),
