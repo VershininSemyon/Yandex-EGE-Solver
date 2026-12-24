@@ -651,6 +651,10 @@ body {
     border-radius: 6px;
 }
 
+.task-yandex-text {
+    white-space: pre-wrap;
+}
+
 /* =========================
    Rate Limit
    ========================= */

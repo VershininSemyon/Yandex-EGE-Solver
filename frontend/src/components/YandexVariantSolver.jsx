@@ -11,6 +11,7 @@ import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 const YandexVariantSolver = ({ isBackendAvailable }) => {
     const [variantId, setVariantId] = useState('');
     const [variantData, setVariantData] = useState(null);
+    const [showTaskInfo, setShowTaskInfo] = useState(false);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [rateLimitSeconds, setRateLimitSeconds] = useRateLimit();
@@ -118,6 +119,19 @@ const YandexVariantSolver = ({ isBackendAvailable }) => {
                 />
             </form>
 
+            <label className="task-info-toggle">
+                <span className="toggle-switch">
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        checked={showTaskInfo}
+                        onChange={(e) => setShowTaskInfo(e.target.checked)}
+                    />
+                    <span className="toggle-slider" aria-hidden="true" />
+                </span>
+                <span>Показывать информацию о заданиях</span>
+            </label>
+
             <RateLimitNotice
                 secondsLeft={rateLimitSeconds}
                 message={rateLimitMessage}
@@ -126,11 +140,18 @@ const YandexVariantSolver = ({ isBackendAvailable }) => {
             {variantData && (
                 <div className="result-container fade-in">
                     <h3 className="variant-title">{variantData.title || 'Без названия'}</h3>
-                    <div className="tasks-grid">
-                        {variantData.tasks.map((task) => (
-                            <div key={task.number} className="task-card">
+                    <div
+                        className={`tasks-grid ${
+                            showTaskInfo ? 'tasks-grid-detailed' : ''
+                        }`}
+                    >
+                        {variantData.tasks.map((task, index) => (
+                            <div
+                                key={`${task.task_id}-${task.ege_number}-${index}`}
+                                className="task-card"
+                            >
                                 <div className="task-header">
-                                    <span className="task-number">№ {task.number}</span>
+                                    <span className="task-number">№ {task.ege_number}</span>
                                 </div>
                                 <div className="task-answers">
                                     {task.answers.length > 0 ? (
@@ -143,6 +164,47 @@ const YandexVariantSolver = ({ isBackendAvailable }) => {
                                         <span className="no-answer">Ответ не найден</span>
                                     )}
                                 </div>
+
+                                {showTaskInfo && (
+                                    <div className="task-info">
+                                        {task.task_id && (
+                                            <div className="task-info-row">
+                                                <span className="task-info-label">
+                                                    ID задания:
+                                                </span>{' '}
+                                                {task.task_id}
+                                            </div>
+                                        )}
+                                        {task.comment && (
+                                            <div className="task-info-row">
+                                                <span className="task-info-label">
+                                                    Комментарий:
+                                                </span>{' '}
+                                                {task.comment}
+                                            </div>
+                                        )}
+                                        {task.text && (
+                                            <div className="task-section">
+                                                <div className="task-section-title">
+                                                    Условие
+                                                </div>
+                                                <div className="task-text task-yandex-text">
+                                                    {task.text}
+                                                </div>
+                                            </div>
+                                        )}
+                                        {task.solution && (
+                                            <div className="task-section">
+                                                <div className="task-section-title">
+                                                    Решение
+                                                </div>
+                                                <div className="task-text task-solve-text task-yandex-text">
+                                                    {task.solution}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
