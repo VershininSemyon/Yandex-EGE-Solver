@@ -69,13 +69,14 @@ class KompegeDifficultyLevelEnum(Enum):
 
 @dataclass
 class KompegeTask:
-    system_uuid: str | None
+    system_uuid: str
     ege_number: int
     task_id: int
-    comment: str | None
+    comment: str
     text: str
     key: str
     difficulty: KompegeDifficultyLevelEnum
+    solve_text: str
 
     @classmethod
     def from_raw(cls, raw: dict) -> KompegeTask:
@@ -101,6 +102,7 @@ class KompegeTask:
             """,
             key=raw.get("key"),
             difficulty=KompegeDifficultyLevelEnum(raw.get("difficulty")),
+            solve_text=raw.get("solve_text")
         )
 
 

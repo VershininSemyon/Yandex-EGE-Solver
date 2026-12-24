@@ -8,9 +8,34 @@ import {
 } from '../hooks/useRateLimit';
 import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 
+const DIFFICULTY_LABELS = {
+    0: 'Лёгкое',
+    1: 'Среднее',
+    2: 'Сложное',
+    3: 'Гроб',
+};
+
+const getDifficultyLabel = (difficulty) => {
+    if (difficulty === null || difficulty === undefined) {
+        return '—';
+    }
+
+    return DIFFICULTY_LABELS[difficulty] ?? difficulty;
+};
+
+const extractHtmlBody = (html) => {
+    if (!html) {
+        return '';
+    }
+
+    const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    return bodyMatch ? bodyMatch[1] : html;
+};
+
 const KompegeVariantSolver = ({ isBackendAvailable }) => {
     const [variantId, setVariantId] = useState('25250734');
     const [variantData, setVariantData] = useState(null);
+    const [showTaskInfo, setShowTaskInfo] = useState(false);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [rateLimitSeconds, setRateLimitSeconds] = useRateLimit();
@@ -119,6 +144,19 @@ const KompegeVariantSolver = ({ isBackendAvailable }) => {
                 />
             </form>
 
+            <label className="task-info-toggle">
+                <span className="toggle-switch">
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        checked={showTaskInfo}
+                        onChange={(e) => setShowTaskInfo(e.target.checked)}
+                    />
+                    <span className="toggle-slider" aria-hidden="true" />
+                </span>
+                <span>Показывать информацию о заданиях</span>
+            </label>
+
             <RateLimitNotice
                 secondsLeft={rateLimitSeconds}
                 message={rateLimitMessage}
@@ -129,21 +167,83 @@ const KompegeVariantSolver = ({ isBackendAvailable }) => {
                     <h3 className="variant-title">
                         {variantData.description || 'Вариант Kompege'}
                     </h3>
-                    <div className="tasks-grid">
-                        {variantData.tasks.map((task) => (
-                            <div key={task.number} className="task-card">
+                    <div
+                        className={`tasks-grid ${
+                            showTaskInfo ? 'tasks-grid-detailed' : ''
+                        }`}
+                    >
+                        {variantData.tasks.map((task, index) => (
+                            <div
+                                key={`${task.task_id}-${task.ege_number}-${index}`}
+                                className="task-card"
+                            >
                                 <div className="task-header">
-                                    <span className="task-number">№ {task.number}</span>
+                                    <span className="task-number">
+                                        № {task.ege_number}
+                                    </span>
                                 </div>
                                 <div className="task-answers">
-                                    {task.answers ? (
+                                    {task.key ? (
                                         <span className="answer-badge kompege-badge">
-                                            {task.answers}
+                                            {task.key}
                                         </span>
                                     ) : (
-                                        <span className="no-answer">Ответ не найден</span>
+                                        <span className="no-answer">
+                                            Ответ не найден
+                                        </span>
                                     )}
                                 </div>
+
+                                {showTaskInfo && (
+                                    <div className="task-info">
+                                        <div className="task-info-row">
+                                            <span className="task-info-label">
+                                                ID задания:
+                                            </span>{' '}
+                                            {task.task_id}
+                                        </div>
+                                        <div className="task-info-row">
+                                            <span className="task-info-label">
+                                                Сложность:
+                                            </span>{' '}
+                                            {getDifficultyLabel(task.difficulty)}
+                                        </div>
+                                        {task.comment && (
+                                            <div className="task-info-row">
+                                                <span className="task-info-label">
+                                                    Комментарий:
+                                                </span>{' '}
+                                                {task.comment}
+                                            </div>
+                                        )}
+                                        {task.text && (
+                                            <div className="task-section">
+                                                <div className="task-section-title">
+                                                    Условие
+                                                </div>
+                                                <div
+                                                    className="task-text"
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: extractHtmlBody(task.text),
+                                                    }}
+                                                />
+                                            </div>
+                                        )}
+                                        {task.solve_text && (
+                                            <div className="task-section">
+                                                <div className="task-section-title">
+                                                    Решение
+                                                </div>
+                                                <div
+                                                    className="task-text task-solve-text"
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: task.solve_text,
+                                                    }}
+                                                />
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>

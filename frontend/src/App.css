@@ -365,6 +365,77 @@ body {
     gap: 1rem;
 }
 
+.task-info-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 26px;
+}
+
+.toggle-switch input {
+    position: absolute;
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+
+    background: #cbd5e1;
+    border-radius: 999px;
+
+    transition: background-color 0.2s ease;
+}
+
+.toggle-slider::before {
+    content: '';
+
+    position: absolute;
+    left: 3px;
+    top: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    background: white;
+    border-radius: 50%;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.2s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
 /* =========================
    Spinner
    ========================= */
@@ -501,6 +572,83 @@ body {
     color: var(--text-muted);
     font-size: 0.9rem;
     font-style: italic;
+}
+
+.tasks-grid-detailed {
+    grid-template-columns: 1fr;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    margin-top: 1rem;
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 0.95rem;
+    min-width: 0;
+}
+
+.task-info-row {
+    overflow-wrap: anywhere;
+}
+
+.task-info-label {
+    font-weight: 700;
+}
+
+.task-section {
+    margin-top: 0.5rem;
+    min-width: 0;
+}
+
+.task-section-title {
+    margin-bottom: 0.5rem;
+
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.task-text {
+    overflow-x: auto;
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.task-text p {
+    margin: 0.5rem 0;
+}
+
+.task-text img {
+    max-width: 100%;
+    height: auto;
+}
+
+.task-text table {
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+.task-text pre {
+    padding: 0.75rem;
+
+    background: #f1f5f9;
+    border-radius: 6px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.task-solve-text {
+    padding: 0.75rem;
+
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
 }
 
 /* =========================

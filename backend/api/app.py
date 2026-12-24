@@ -1,21 +1,22 @@
 import logging
 import re
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from uuid import UUID
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-
-from api.config import settings
-from api.middleware import RateLimitMiddleware
-from api.redis_manager import redis_manager
 from core.exceptions import InvalidVariantIdError
 from core.http import KompegeHttpClient, YandexHttpClient
 from core.services import (
     KompegeVariantSolverService,
     YandexVariantSolverService,
 )
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.config import settings
+from api.middleware import RateLimitMiddleware
+from api.redis_manager import redis_manager
 
 logger = logging.getLogger(__name__)
 
@@ -99,11 +100,8 @@ async def get_kompege_variant(variant_id: str):
         return {
             "description": variant.description,
             "tasks": [
-                {
-                    "number": i,
-                    "answers": task.key,
-                }
-                for i, task in enumerate(variant.tasks, 1)
+                asdict(task)
+                for task in variant.tasks
             ],
         }
     except InvalidVariantIdError:
