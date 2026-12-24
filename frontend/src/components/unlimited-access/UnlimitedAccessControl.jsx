@@ -1,4 +1,4 @@
-import { Input } from './ui';
+import { Input } from '../ui';
 
 const UnlimitedAccessControl = ({
     inputId,

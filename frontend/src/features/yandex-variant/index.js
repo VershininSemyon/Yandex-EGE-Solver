@@ -1,0 +1,1 @@
+export { YandexVariantSolver } from './YandexVariantSolver';

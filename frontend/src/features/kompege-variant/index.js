@@ -1,0 +1,1 @@
+export { KompegeVariantSolver } from './KompegeVariantSolver';
