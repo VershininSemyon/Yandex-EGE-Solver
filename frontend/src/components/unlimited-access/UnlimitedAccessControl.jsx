@@ -1,3 +1,4 @@
+import { SubscriptionPayment } from '../../features/subscription';
 import { Input } from '../ui';
 
 const UnlimitedAccessControl = ({
@@ -17,15 +18,18 @@ const UnlimitedAccessControl = ({
         </button>
 
         {isOpen && (
-            <Input
-                id={inputId}
-                label="Пароль для безлимитного доступа"
-                type="password"
-                placeholder="Введите пароль"
-                value={password}
-                onChange={(event) => onPasswordChange(event.target.value)}
-                autoComplete="off"
-            />
+            <>
+                <Input
+                    id={inputId}
+                    label="Пароль для безлимитного доступа"
+                    type="password"
+                    placeholder="Введите пароль"
+                    value={password}
+                    onChange={(event) => onPasswordChange(event.target.value)}
+                    autoComplete="off"
+                />
+                <SubscriptionPayment />
+            </>
         )}
     </div>
 );

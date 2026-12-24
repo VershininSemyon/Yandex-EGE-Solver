@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     UVICORN_WORKERS_COUNT: int = 4
     CORS_ORIGINS: list[str] = ["http://localhost", "http://127.0.0.1"]
 
-    RATE_LIMIT_REQUESTS_LIMIT: int = 4
+    RATE_LIMIT_REQUESTS_LIMIT: int = 2
     RATE_LIMIT_WINDOW_SECONDS: int = 3600
     RATE_LIMIT_SKIP_PASSWORD: str = ""
 

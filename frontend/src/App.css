@@ -365,6 +365,253 @@ body {
     gap: 1rem;
 }
 
+.subscription-offer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.subscription-offer-link {
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    transition: color 0.2s ease;
+}
+
+.subscription-offer-link:hover {
+    color: var(--primary-hover);
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    font-size: 0.95rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-field input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* =========================
+   Modal / Subscription
+   ========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+
+    overflow-y: auto;
+
+    animation: modalOverlayIn 0.2s ease-out;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 2rem);
+
+    padding: 1.5rem;
+
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+
+    overflow-y: auto;
+
+    animation: modalIn 0.25s ease-out;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+}
+
+.modal-title {
+    font-size: 1.35rem;
+}
+
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.modal-close:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+}
+
+.modal-body {
+    min-width: 0;
+}
+
+.payment-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 1rem;
+
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.payment-summary-info {
+    min-width: 0;
+}
+
+.payment-summary-title {
+    font-weight: 700;
+}
+
+.payment-summary-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.payment-price {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.payment-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.payment-disclaimer {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.payment-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.5rem 0 0.25rem;
+
+    text-align: center;
+}
+
+.payment-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 50%;
+
+    color: var(--success);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.payment-success-title {
+    color: #065f46;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.payment-success-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.payment-success-receipt {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@keyframes modalOverlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .task-info-toggle {
     display: flex;
     align-items: center;
@@ -902,6 +1149,14 @@ body {
     }
 
     .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal {
+        padding: 1.25rem;
+    }
+
+    .payment-form-row {
         grid-template-columns: 1fr;
     }
 }
