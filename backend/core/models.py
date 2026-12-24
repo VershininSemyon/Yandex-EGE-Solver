@@ -3,20 +3,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-import logging
-
 
 
 @dataclass
 class YandexVariantTask:
-    number: int
+    ege_number: int
     task_id: str
+    comment: str
+    text: str
     answers: tuple[str]
+    solution: str
 
     @classmethod
-    def from_raw(cls, raw: dict, number: int) -> YandexVariantTask:
-        logging.critical(raw)
-    
+    def from_raw(cls, raw: dict) -> YandexVariantTask:
         markup = raw.get("markup", {})
         layout = markup.get("answer_control_layout", [])
 
@@ -36,10 +35,24 @@ class YandexVariantTask:
             else:
                 answers.append(str(value))
 
+        task_text_parts = []
+
+        for block in markup.get("layout", []):
+            if block.get("kind") != "text":
+                continue
+
+            value = block.get("content", {}).get("text")
+
+            if value:
+                task_text_parts.append(str(value))
+
         return cls(
-            number=number,
+            ege_number=raw.get("number"),
             task_id=raw.get("task_id", ""),
+            comment=raw.get("category_title") or raw.get("tested_skill") or "",
+            text="\n\n".join(task_text_parts),
             answers=tuple(answers),
+            solution=markup.get("solution") or "",
         )
 
 
@@ -47,14 +60,14 @@ class YandexVariantTask:
 class YandexVariant:
     variant_id: str
     title: str
-    tasks: tuple[YandexVariantTask]
+    tasks: list[YandexVariantTask]
 
     @classmethod
     def from_raw(cls, raw: dict, variant_id: str) -> YandexVariant:
-        tasks = tuple(
-            YandexVariantTask.from_raw(task, number)
-            for number, task in enumerate(raw.get("tasks", []), start=1)
-        )
+        tasks = [
+            YandexVariantTask.from_raw(task)
+            for task in raw.get("tasks", [])
+        ]
 
         return cls(
             variant_id=variant_id,

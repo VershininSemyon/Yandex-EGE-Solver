@@ -1,4 +1,4 @@
-import logging
+
 import re
 from contextlib import asynccontextmanager
 from dataclasses import asdict
@@ -17,8 +17,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
-
-logger = logging.getLogger(__name__)
 
 YANDEX_VARIANT_ID_PATTERN = re.compile(
     r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
@@ -79,10 +77,7 @@ async def get_yandex_variant(variant_id: str):
             "variant_id": variant.variant_id,
             "title": variant.title,
             "tasks": [
-                {
-                    "number": task.number,
-                    "answers": list(task.answers),
-                }
+                asdict(task)
                 for task in variant.tasks
             ],
         }
