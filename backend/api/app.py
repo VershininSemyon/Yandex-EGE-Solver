@@ -1,22 +1,28 @@
 import logging
+import re
 from contextlib import asynccontextmanager
 from uuid import UUID
 
 import uvicorn
-from core.exceptions import InvalidVariantIdError
-from core.http import KompegeHttpClient, YandexHttpClient
-from core.services import (
-    KompegeVariantSolverService,
-    YandexVariantSolverService,
-)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
+from core.exceptions import InvalidVariantIdError
+from core.http import KompegeHttpClient, YandexHttpClient
+from core.services import (
+    KompegeVariantSolverService,
+    YandexVariantSolverService,
+)
 
 logger = logging.getLogger(__name__)
+
+YANDEX_VARIANT_ID_PATTERN = re.compile(
+    r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+    r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+)
 
 
 @asynccontextmanager
@@ -56,12 +62,17 @@ async def health_check() -> dict:
     return {"status": "ok"}
 
 
-@app.get("/yandex/variants/{variant_id}")
-async def get_yandex_variant(variant_id: UUID):
+@app.get("/yandex/variants/{variant_id:path}")
+async def get_yandex_variant(variant_id: str):
     try:
+        match = YANDEX_VARIANT_ID_PATTERN.search(variant_id)
+        if match is None:
+            raise InvalidVariantIdError
+
+        normalized_variant_id = str(UUID(match.group(0)))
         service = YandexVariantSolverService(client=YandexHttpClient())
 
-        variant = await service.solve(str(variant_id))
+        variant = await service.solve(normalized_variant_id)
 
         return {
             "variant_id": variant.variant_id,

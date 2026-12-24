@@ -9,7 +9,7 @@ import {
 import { useUnlimitedAccess } from '../hooks/useUnlimitedAccess';
 
 const KompegeVariantSolver = ({ isBackendAvailable }) => {
-    const [variantId, setVariantId] = useState('');
+    const [variantId, setVariantId] = useState('25250734');
     const [variantData, setVariantData] = useState(null);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -92,9 +92,9 @@ const KompegeVariantSolver = ({ isBackendAvailable }) => {
             <form onSubmit={handleSubmit} className="form">
                 <Input
                     id="kompege-variant-id"
-                    label="ID варианта (например: 2771)"
+                    label="ID варианта (например: 25250734)"
                     type="text"
-                    placeholder="2771"
+                    placeholder="25250734"
                     value={variantId}
                     onChange={(e) => setVariantId(e.target.value)}
                     error={error && !variantData ? error : ''}

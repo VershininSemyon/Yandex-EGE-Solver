@@ -38,11 +38,20 @@ const YandexVariantSolver = ({ isBackendAvailable }) => {
         setError('');
         setVariantData(null);
 
+        const trimmedVariantId = variantId.trim();
+        if (!trimmedVariantId) {
+            setError('Введите UUID или ссылку на вариант');
+            return;
+        }
+
         setIsLoading(true);
         try {
-            const response = await fetch(`/api/yandex/variants/${variantId}`, {
-                headers: getRequestHeaders(),
-            });
+            const response = await fetch(
+                `/api/yandex/variants/${encodeURIComponent(trimmedVariantId)}`,
+                {
+                    headers: getRequestHeaders(),
+                },
+            );
             if (response.status === 429) {
                 const errData = await response.json().catch(() => ({}));
                 setRateLimitSeconds(getRetryAfterSeconds(response, errData));
@@ -75,14 +84,16 @@ const YandexVariantSolver = ({ isBackendAvailable }) => {
     return (
         <Card className="fade-in">
             <h2>Поиск и решение варианта</h2>
-            <p className="text-muted">Введите ID варианта, чтобы получить готовые ответы на все задания.</p>
+            <p className="text-muted">
+                Введите UUID варианта или вставьте ссылку с сайта Yandex, чтобы получить готовые ответы на все задания.
+            </p>
 
             <form onSubmit={handleSubmit} className="form">
                 <Input
                     id="variant-id"
-                    label="ID варианта (UUID)"
+                    label="UUID варианта или ссылка"
                     type="text"
-                    placeholder="123e4567-e89b-12d3-a456-426614174000"
+                    placeholder="https://education.yandex.ru/ege/inf/collections/.../task/1"
                     value={variantId}
                     onChange={(e) => setVariantId(e.target.value)}
                     error={error && !variantData ? error : ''}

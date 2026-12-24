@@ -36,7 +36,7 @@ const RateLimitNotice = ({ secondsLeft, message }) => {
             />
             <div className="rate-limit-text">
                 <p className="rate-limit-title">
-                    Можно только 1 запрос в час.
+                    Можно только 4 запроса в час.
                 </p>
                 {message && (
                     <p className="rate-limit-message">
