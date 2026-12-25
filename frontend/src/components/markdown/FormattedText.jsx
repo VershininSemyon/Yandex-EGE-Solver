@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex';
+import rehypeRaw from 'rehype-raw';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -7,6 +8,7 @@ import 'katex/dist/katex.min.css';
 
 const REMARK_PLUGINS = [remarkGfm, remarkBreaks, remarkMath];
 const REHYPE_PLUGINS = [
+    rehypeRaw,
     [rehypeKatex, { throwOnError: false, strict: false }],
 ];
 
@@ -20,10 +22,26 @@ const MarkdownImage = ({ node, ...props }) => {
     return <img {...props} loading="lazy" />;
 };
 
+const MarkdownTable = ({ node, ...props }) => {
+    void node;
+    return (
+        <div className="task-table-scroll">
+            <table {...props} />
+        </div>
+    );
+};
+
 const MARKDOWN_COMPONENTS = {
     a: MarkdownLink,
     img: MarkdownImage,
+    table: MarkdownTable,
 };
+
+const normalizeText = (text) => (
+    text
+        .replace(/\r\n?/g, '\n')
+        .replace(/^[ \t\u00a0]+(?=!\[)/gm, '')
+);
 
 const FormattedText = ({ text }) => {
     if (!text) {
@@ -36,7 +54,7 @@ const FormattedText = ({ text }) => {
             rehypePlugins={REHYPE_PLUGINS}
             components={MARKDOWN_COMPONENTS}
         >
-            {text.replace(/\r\n?/g, '\n')}
+            {normalizeText(text)}
         </ReactMarkdown>
     );
 };
