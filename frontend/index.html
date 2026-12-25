@@ -5,6 +5,25 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Yandex EGE Solver</title>
+        <script>
+            try {
+                var theme = localStorage.getItem('ege-solver-theme');
+                var validThemes = [
+                    'aurora',
+                    'ocean',
+                    'sunset',
+                    'emerald',
+                    'pearl',
+                    'classic',
+                ];
+                if (validThemes.indexOf(theme) === -1) {
+                    theme = 'classic';
+                }
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = 'classic';
+            }
+        </script>
         <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

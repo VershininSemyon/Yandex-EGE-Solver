@@ -4,10 +4,12 @@ import {
     AppHeader,
     AppTabs,
     BackendStatus,
+    ThemeSwitcher,
 } from './components/layout';
 import { KompegeVariantSolver } from './features/kompege-variant';
 import { YandexVariantSolver } from './features/yandex-variant';
 import { useBackendHealth } from './hooks/useBackendHealth';
+import { useTheme } from './hooks/useTheme';
 import './App.css';
 
 const APP_TABS = [
@@ -17,6 +19,7 @@ const APP_TABS = [
 
 function App() {
     const [activeTab, setActiveTab] = useState('yandex-variant');
+    const [theme, setTheme] = useTheme();
     const isBackendAvailable = useBackendHealth();
 
     const renderContent = () => {
@@ -31,19 +34,33 @@ function App() {
     };
 
     return (
-        <div className="app-container">
-            <AppHeader />
-            <AppTabs
-                tabs={APP_TABS}
-                activeTab={activeTab}
-                onTabChange={setActiveTab}
-            />
-            <BackendStatus isAvailable={isBackendAvailable} />
-            <main className="content">
-                {renderContent()}
-            </main>
-            <AppFooter />
-        </div>
+        <>
+            <div className="app-bg" aria-hidden="true">
+                <span className="bg-grid" />
+                <span className="bg-orb bg-orb-1" />
+                <span className="bg-orb bg-orb-2" />
+                <span className="bg-orb bg-orb-3" />
+            </div>
+            <div className="app-container">
+                <div className="app-topbar">
+                    <ThemeSwitcher
+                        activeTheme={theme}
+                        onThemeChange={setTheme}
+                    />
+                </div>
+                <AppHeader />
+                <AppTabs
+                    tabs={APP_TABS}
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
+                />
+                <BackendStatus isAvailable={isBackendAvailable} />
+                <main className="content">
+                    {renderContent()}
+                </main>
+                <AppFooter />
+            </div>
+        </>
     );
 }
 
