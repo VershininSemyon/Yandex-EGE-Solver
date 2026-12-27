@@ -1,7 +1,15 @@
 import logging
 
-from core.http import KompegeHttpClient, YandexHttpClient
-from core.models import KompegeVariant, YandexVariant
+from core.http import (
+    KompegeHttpClient,
+    ShkolkovoHttpClient,
+    YandexHttpClient,
+)
+from core.models import (
+    KompegeVariant,
+    ShkolkovoVariant,
+    YandexVariant,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +40,22 @@ class KompegeVariantSolverService:
 
         logger.info(
             f"Получен вариант {variant_id}: "
+            f"{len(variant.tasks)} заданий"
+        )
+
+        return variant
+
+
+class ShkolkovoService:
+    def __init__(self, client: ShkolkovoHttpClient) -> None:
+        self._client = client
+
+    async def solve(self, variant_id: str) -> ShkolkovoVariant:
+        raw = await self._client.get_variant(variant_id)
+        variant = ShkolkovoVariant.from_raw(raw)
+
+        logger.info(
+            f"Получен вариант Shkolkovo {variant_id}: "
             f"{len(variant.tasks)} заданий"
         )
 

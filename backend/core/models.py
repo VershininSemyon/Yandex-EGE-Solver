@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from enum import Enum
 
@@ -148,5 +149,112 @@ class KompegeVariant:
 
         return cls(
             description=raw.get("description", ""),
+            tasks=tasks,
+        )
+
+
+SHKOLKOVO_BASE_URL = "https://3.shkolkovo.online"
+SHKOLKOVO_IMAGE_SRC_PATTERN = re.compile(
+    r'(<img\b[^>]*?\bsrc=")([^"]+)(")',
+    re.IGNORECASE,
+)
+
+
+def _resolve_shkolkovo_solution_assets(
+    html: str,
+    session_id: object,
+) -> str:
+    if not html:
+        return ""
+
+    def replace_src(match: re.Match[str]) -> str:
+        prefix, src, suffix = match.groups()
+
+        if src.startswith(("http://", "https://", "data:", "//")):
+            return match.group(0)
+
+        if src.startswith("/"):
+            return f"{prefix}{SHKOLKOVO_BASE_URL}{src}{suffix}"
+
+        if session_id:
+            return (
+                f"{prefix}{SHKOLKOVO_BASE_URL}/api/latex-service/v1/"
+                f"GetSession/{session_id}/{src}{suffix}"
+            )
+
+        return match.group(0)
+
+    return SHKOLKOVO_IMAGE_SRC_PATTERN.sub(replace_src, html)
+
+
+@dataclass
+class ShkolkovoTask:
+    ege_number: int
+    task_id: int
+    answers: tuple[str]
+    solution: str
+    difficulty: str
+    sources: tuple[str]
+    max_points: int
+    is_second_part: bool
+
+    @classmethod
+    def from_raw(cls, raw: dict, ege_number: int) -> ShkolkovoTask:
+        answer_info = raw.get("AnswerInfo") or {}
+        answer_text = answer_info.get("Text")
+        answers = (
+            (str(answer_text),)
+            if answer_text is not None and str(answer_text) != ""
+            else ()
+        )
+
+        solution_session = answer_info.get("SolutionTexSession") or {}
+        solution_html = solution_session.get("Html") or ""
+        solution = _resolve_shkolkovo_solution_assets(
+            solution_html,
+            solution_session.get("Id"),
+        )
+
+        return cls(
+            ege_number=ege_number,
+            task_id=raw.get("Id") or 0,
+            answers=answers,
+            solution=solution,
+            difficulty=raw.get("Difficulty") or "",
+            sources=tuple(
+                str(source)
+                for source in (raw.get("Sources") or [])
+            ),
+            max_points=raw.get("MaxPoints") or 0,
+            is_second_part=bool(raw.get("IsSecondPart")),
+        )
+
+
+@dataclass
+class ShkolkovoVariant:
+    variant_id: str
+    title: str
+    tasks: list[ShkolkovoTask]
+
+    @classmethod
+    def from_raw(cls, raw: dict) -> ShkolkovoVariant:
+        tasks = [
+            ShkolkovoTask.from_raw(question, ege_number)
+            for ege_number, question in enumerate(
+                raw.get("Questions") or [],
+                start=1,
+            )
+        ]
+        subject = raw.get("Subject") or {}
+        title = (
+            raw.get("Name")
+            or raw.get("Description")
+            or subject.get("Name")
+            or ""
+        )
+
+        return cls(
+            variant_id=str(raw.get("Hash") or ""),
+            title=str(title),
             tasks=tasks,
         )

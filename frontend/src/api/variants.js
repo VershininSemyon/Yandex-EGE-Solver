@@ -7,3 +7,8 @@ export const fetchKompegeVariant = (variantId, headers) => fetch(
     `/api/kompege/variants/${encodeURIComponent(variantId)}`,
     { headers },
 );
+
+export const fetchShkolkovoVariant = (variantId, headers) => fetch(
+    `/api/shkolkovo/variants/${encodeURIComponent(variantId)}`,
+    { headers },
+);

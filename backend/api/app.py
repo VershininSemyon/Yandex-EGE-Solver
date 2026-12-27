@@ -5,23 +5,43 @@ from dataclasses import asdict
 from uuid import UUID
 
 import uvicorn
-from core.exceptions import InvalidVariantIdError
-from core.http import KompegeHttpClient, YandexHttpClient
-from core.services import (
-    KompegeVariantSolverService,
-    YandexVariantSolverService,
-)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
+from core.exceptions import InvalidVariantIdError
+from core.http import (
+    KompegeHttpClient,
+    ShkolkovoHttpClient,
+    YandexHttpClient,
+)
+from core.services import (
+    KompegeVariantSolverService,
+    ShkolkovoService,
+    YandexVariantSolverService,
+)
 
 YANDEX_VARIANT_ID_PATTERN = re.compile(
     r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
     r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
 )
+SHKOLKOVO_VARIANT_HASH_PATTERN = re.compile(r"[A-Za-z0-9_-]{10,64}")
+SHKOLKOVO_SOLVE_VARIANT_PATH_PATTERN = re.compile(
+    r"/solve-variant/([A-Za-z0-9_-]+)"
+)
+
+
+def normalize_shkolkovo_variant_id(variant_id: str) -> str:
+    value = variant_id.strip()
+    match = SHKOLKOVO_SOLVE_VARIANT_PATH_PATTERN.search(value)
+    candidate = match.group(1) if match else value
+
+    if not SHKOLKOVO_VARIANT_HASH_PATTERN.fullmatch(candidate):
+        raise InvalidVariantIdError
+
+    return candidate
 
 
 @asynccontextmanager
@@ -94,6 +114,26 @@ async def get_kompege_variant(variant_id: str):
 
         return {
             "description": variant.description,
+            "tasks": [
+                asdict(task)
+                for task in variant.tasks
+            ],
+        }
+    except InvalidVariantIdError:
+        raise HTTPException(status_code=400, detail="Неверный id варианта")
+
+
+@app.get("/shkolkovo/variants/{variant_id:path}")
+async def get_shkolkovo_variant(variant_id: str):
+    try:
+        normalized_variant_id = normalize_shkolkovo_variant_id(variant_id)
+        service = ShkolkovoService(client=ShkolkovoHttpClient())
+
+        variant = await service.solve(normalized_variant_id)
+
+        return {
+            "variant_id": variant.variant_id,
+            "title": variant.title,
             "tasks": [
                 asdict(task)
                 for task in variant.tasks

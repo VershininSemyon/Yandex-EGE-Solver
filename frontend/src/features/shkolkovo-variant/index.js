@@ -1,0 +1,1 @@
+export { ShkolkovoVariantSolver } from './ShkolkovoVariantSolver';

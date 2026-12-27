@@ -63,7 +63,11 @@ class AiohttpClient(BaseHttpClient):
             params=query_params,
             json=payload,
         ) as response:
-            response.raise_for_status()
+            if response.status == 404:
+                raise InvalidVariantIdError
+            else:
+                response.raise_for_status()
+
             return await response.json()
 
 
@@ -130,3 +134,107 @@ class KompegeHttpClient(AiohttpClient):
             headers={},
             query_params={},
         )
+
+
+class ShkolkovoHttpClient(AiohttpClient):
+    _BASE_URL = "https://3.shkolkovo.online/api/test/v1"
+    _USER_AGENT = (
+        "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+    )
+
+    def _headers(self) -> dict[str, str]:
+        return {
+            "user-agent": self._USER_AGENT,
+            "accept": "application/json",
+        }
+
+    async def _json_post(
+        self,
+        path: str,
+        payload: dict[str, Any],
+    ) -> dict:
+        return await self._post(
+            url=f"{self._BASE_URL}{path}",
+            headers={
+                **self._headers(),
+                "content-type": "application/json",
+            },
+            query_params={},
+            payload=payload,
+        )
+
+    async def start_solving(self, variant_hash: str) -> dict:
+        return await self._json_post(
+            path="/solved-variant/start",
+            payload={"VariantHash": variant_hash},
+        )
+
+    async def solve_variant(self, solution_hash: str) -> dict:
+        return await self._json_post(
+            path="/solved-variant/solve",
+            payload={
+                "SolutionHash": solution_hash,
+                "IsDraft": False,
+                "Answers": {},
+            },
+        )
+
+    async def get_full_variant(self, solution_hash: str) -> dict:
+        return await self._get(
+            url=(
+                f"{self._BASE_URL}/variant/full/by-hash/"
+                f"{solution_hash}"
+            ),
+            headers=self._headers(),
+            query_params={},
+        )
+
+    async def get_variant(self, variant_id: str) -> dict:
+        try:
+            start_response = await self.start_solving(variant_id)
+        except InvalidVariantIdError:
+            return await self._get_variant_by_solution_hash(variant_id)
+
+        result = start_response.get("result") or {}
+        solution_hash = result.get("SolutionHash")
+
+        if not start_response.get("success") or not solution_hash:
+            raise InvalidVariantIdError
+
+        await self.solve_variant(str(solution_hash))
+
+        return await self._get_variant_by_solution_hash(str(solution_hash))
+
+    async def _get_variant_by_solution_hash(
+        self,
+        solution_hash: str,
+    ) -> dict:
+        full_response = await self.get_full_variant(solution_hash)
+        variant = full_response.get("result")
+
+        if not full_response.get("success") or not isinstance(
+            variant,
+            dict,
+        ):
+            raise InvalidVariantIdError
+
+        questions = variant.get("Questions") or []
+        has_answers = any(
+            question.get("AnswerInfo") is not None
+            for question in questions
+            if isinstance(question, dict)
+        )
+
+        if questions and not has_answers:
+            await self.solve_variant(solution_hash)
+            full_response = await self.get_full_variant(solution_hash)
+            variant = full_response.get("result")
+
+            if not full_response.get("success") or not isinstance(
+                variant,
+                dict,
+            ):
+                raise InvalidVariantIdError
+
+        return variant

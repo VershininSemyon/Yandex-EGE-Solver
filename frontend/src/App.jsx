@@ -7,6 +7,7 @@ import {
     ThemeSwitcher,
 } from './components/layout';
 import { KompegeVariantSolver } from './features/kompege-variant';
+import { ShkolkovoVariantSolver } from './features/shkolkovo-variant';
 import { YandexVariantSolver } from './features/yandex-variant';
 import { useBackendHealth } from './hooks/useBackendHealth';
 import { useTheme } from './hooks/useTheme';
@@ -15,6 +16,7 @@ import './App.css';
 const APP_TABS = [
     { id: 'yandex-variant', label: 'Yandex Вариант' },
     { id: 'kompege-variant', label: 'Kompege Вариант' },
+    { id: 'shkolkovo-variant', label: 'Shkolkovo Вариант' },
 ];
 
 function App() {
@@ -28,6 +30,8 @@ function App() {
                 return <YandexVariantSolver isBackendAvailable={isBackendAvailable} />;
             case 'kompege-variant':
                 return <KompegeVariantSolver isBackendAvailable={isBackendAvailable} />;
+            case 'shkolkovo-variant':
+                return <ShkolkovoVariantSolver isBackendAvailable={isBackendAvailable} />;
             default:
                 return null;
         }
