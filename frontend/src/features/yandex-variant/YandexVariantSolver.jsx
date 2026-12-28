@@ -29,7 +29,7 @@ export const YandexVariantSolver = ({ isBackendAvailable }) => {
                 onSubmit={solver.handleSubmit}
                 inputId="variant-id"
                 inputLabel="UUID варианта или ссылка"
-                inputPlaceholder="https://education.yandex.ru/ege/inf/collections/.../task/1"
+                inputPlaceholder="Введите id"
                 variantId={solver.variantId}
                 onVariantIdChange={solver.setVariantId}
                 error={solver.error && !solver.variantData ? solver.error : ''}

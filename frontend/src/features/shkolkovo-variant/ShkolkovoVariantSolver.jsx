@@ -29,7 +29,7 @@ export const ShkolkovoVariantSolver = ({ isBackendAvailable }) => {
                 onSubmit={solver.handleSubmit}
                 inputId="shkolkovo-variant-id"
                 inputLabel="Хеш варианта или ссылка"
-                inputPlaceholder="https://3.shkolkovo.online/solve-variant/..."
+                inputPlaceholder="Введите id"
                 variantId={solver.variantId}
                 onVariantIdChange={solver.setVariantId}
                 error={solver.error && !solver.variantData ? solver.error : ''}

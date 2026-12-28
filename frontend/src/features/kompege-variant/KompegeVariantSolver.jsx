@@ -14,7 +14,7 @@ export const KompegeVariantSolver = ({ isBackendAvailable }) => {
     const [showTaskInfo, setShowTaskInfo] = useState(false);
     const solver = useVariantSolver({
         isBackendAvailable,
-        initialVariantId: '25250734',
+        initialVariantId: '',
         emptyVariantError: 'Введите ID варианта',
         fetchVariant: fetchKompegeVariant,
     });
@@ -29,7 +29,7 @@ export const KompegeVariantSolver = ({ isBackendAvailable }) => {
                 onSubmit={solver.handleSubmit}
                 inputId="kompege-variant-id"
                 inputLabel="ID варианта (например: 25250734)"
-                inputPlaceholder="25250734"
+                inputPlaceholder="Введите id"
                 variantId={solver.variantId}
                 onVariantIdChange={solver.setVariantId}
                 error={solver.error && !solver.variantData ? solver.error : ''}

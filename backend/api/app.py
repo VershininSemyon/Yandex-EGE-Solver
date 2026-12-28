@@ -35,6 +35,19 @@ SHKOLKOVO_VARIANT_HASH_PATTERN = re.compile(r"[A-Za-z0-9_-]{10,64}")
 SHKOLKOVO_SOLVE_VARIANT_PATH_PATTERN = re.compile(
     r"/solve-variant/([A-Za-z0-9_-]+)"
 )
+KOMPEGE_VARIANT_ID_PATTERN = re.compile(r"\d+")
+KOMPEGE_KIM_PARAM_PATTERN = re.compile(r"[?&]kim=(\d+)")
+
+
+def normalize_kompege_variant_id(variant_id: str) -> str:
+    value = variant_id.strip()
+    match = KOMPEGE_KIM_PARAM_PATTERN.search(value)
+    candidate = match.group(1) if match else value
+
+    if not KOMPEGE_VARIANT_ID_PATTERN.fullmatch(candidate):
+        raise InvalidVariantIdError("Неверный id варианта")
+
+    return candidate
 
 
 def normalize_shkolkovo_variant_id(variant_id: str) -> str:
@@ -109,12 +122,13 @@ async def get_yandex_variant(variant_id: str):
         raise HTTPException(status_code=400, detail=str(error))
 
 
-@app.get("/kompege/variants/{variant_id}")
+@app.get("/kompege/variants/{variant_id:path}")
 async def get_kompege_variant(variant_id: str):
     try:
+        normalized_variant_id = normalize_kompege_variant_id(variant_id)
         service = KompegeVariantSolverService(client=KompegeHttpClient())
 
-        variant = await service.solve(str(variant_id))
+        variant = await service.solve(normalized_variant_id)
 
         return {
             "description": variant.description,
@@ -127,16 +141,17 @@ async def get_kompege_variant(variant_id: str):
         raise HTTPException(status_code=400, detail=str(error))
 
 
-@app.post("/kompege/variants/{variant_id}/solve")
+@app.post("/kompege/variants/{variant_id:path}/solve")
 async def solve_kompege_variant(
     variant_id: str,
     request: KompegeSolveRequest,
 ):
     try:
+        normalized_variant_id = normalize_kompege_variant_id(variant_id)
         service = KompegeVariantSolverService(client=KompegeHttpClient())
 
         return await service.auto_solve(
-            variant_id=variant_id,
+            variant_id=normalized_variant_id,
             duration_ms=request.duration_ms,
         )
     except (InvalidVariantIdError, KompegeSolveError) as error:

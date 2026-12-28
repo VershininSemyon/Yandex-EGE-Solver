@@ -143,6 +143,14 @@
             };
         }
 
+        if (text.trim().toUpperCase() === 'OK') {
+            return {
+                ok: true,
+                status: response.status,
+                data: text.trim(),
+            };
+        }
+
         if (!text.trim() || !parsed || value === null) {
             return {
                 ok: false,

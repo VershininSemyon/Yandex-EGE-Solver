@@ -6,6 +6,7 @@ import {
     BackendStatus,
     ThemeSwitcher,
 } from './components/layout';
+import { Instructions } from './features/instructions';
 import { KompegeVariantSolver } from './features/kompege-variant';
 import { ShkolkovoVariantSolver } from './features/shkolkovo-variant';
 import { YandexVariantSolver } from './features/yandex-variant';
@@ -17,6 +18,7 @@ const APP_TABS = [
     { id: 'yandex-variant', label: 'Yandex Вариант' },
     { id: 'kompege-variant', label: 'Kompege Вариант' },
     { id: 'shkolkovo-variant', label: 'Shkolkovo Вариант' },
+    { id: 'instructions', label: 'Инструкция' },
 ];
 
 function App() {
@@ -32,6 +34,8 @@ function App() {
                 return <KompegeVariantSolver isBackendAvailable={isBackendAvailable} />;
             case 'shkolkovo-variant':
                 return <ShkolkovoVariantSolver isBackendAvailable={isBackendAvailable} />;
+            case 'instructions':
+                return <Instructions />;
             default:
                 return null;
         }
