@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    min-width: 300px;
+    background: #0f1430;
+    color: #f5f7ff;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.popup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.status {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.status[data-state="ready"] {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+}
+
+.status[data-state="error"] {
+    background: rgba(251, 113, 133, 0.14);
+    border-color: rgba(251, 113, 133, 0.4);
+    color: #fecdd3;
+}
+
+.hint {
+    margin: 0;
+    color: #98a5ca;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+button {
+    padding: 10px 12px;
+    border: 1px solid rgba(167, 139, 250, 0.36);
+    border-radius: 10px;
+    background: linear-gradient(110deg, #7c3aed, #4f46e5, #0ea5e9);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

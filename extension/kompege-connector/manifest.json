@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Kompege Connector",
+  "version": "1.0.0",
+  "description": "Отправка ответов из Yandex EGE Solver в аккаунт Kompege",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://kompege.ru/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kompege Connector"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://kompege.ru/*"
+      ],
+      "js": [
+        "page-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ]
+}

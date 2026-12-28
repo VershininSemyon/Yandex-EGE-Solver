@@ -1809,6 +1809,175 @@ img {
     box-shadow: 0 0 18px rgba(var(--cyan-rgb), 0.8);
 }
 
+.kompege-submission {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(var(--border-rgb), 0.2);
+    border-radius: var(--radius-sm);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--primary-rgb), 0.12),
+            rgba(var(--cyan-rgb), 0.05)
+        );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.kompege-submission-header {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.kompege-submission-status {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.kompege-submission-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.kompege-submission-actions .btn {
+    width: auto;
+    min-width: 160px;
+    flex: 1 1 200px;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+}
+
+.kompege-submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.kompege-submit-text,
+.kompege-submit-hint {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.kompege-submit-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.kompege-duration-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.kompege-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.25rem;
+}
+
+.kompege-modal-actions .btn {
+    padding: 0.8rem 1rem;
+    font-size: 0.94rem;
+}
+
+.kompege-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.kompege-confirm-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid rgba(var(--border-rgb), 0.2);
+    border-radius: var(--radius-sm);
+    background: rgba(var(--surface-rgb), 0.045);
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.kompege-confirm-summary span {
+    color: var(--label-text);
+    font-weight: 700;
+}
+
+.kompege-submit-error {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid rgba(var(--error-rgb), 0.38);
+    border-radius: var(--radius-sm);
+    background: rgba(var(--error-rgb), 0.1);
+    color: var(--error-text);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.kompege-sending,
+.kompege-success,
+.kompege-error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.kompege-sending {
+    flex-direction: row;
+    justify-content: center;
+    padding: 1.5rem 0;
+    color: var(--text-soft);
+}
+
+.kompege-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--gradient-success);
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.kompege-success-title {
+    color: var(--success-text);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.kompege-success-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.kompege-success .btn,
+.kompege-error-state .kompege-modal-actions {
+    width: 100%;
+}
+
+.kompege-error-state {
+    width: 100%;
+}
+
+.kompege-error-state .kompege-submit-error {
+    width: 100%;
+    text-align: left;
+}
+
 /* =========================
    Tasks
    ========================= */
@@ -3117,6 +3286,22 @@ img {
 
 [data-theme="classic"] .variant-title::before {
     display: none;
+}
+
+[data-theme="classic"] .kompege-submission {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .kompege-confirm-summary {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+}
+
+[data-theme="classic"] .kompege-submission-actions .btn,
+[data-theme="classic"] .kompege-modal-actions .btn {
+    padding: 0.75rem 1rem;
 }
 
 [data-theme="classic"] .task-card {

@@ -50,8 +50,10 @@ export const KompegeVariantSolver = ({ isBackendAvailable }) => {
             />
             {solver.variantData && (
                 <KompegeVariantResults
+                    variantId={solver.variantId.trim()}
                     variantData={solver.variantData}
                     showTaskInfo={showTaskInfo}
+                    getRequestHeaders={solver.getRequestHeaders}
                 />
             )}
         </Card>

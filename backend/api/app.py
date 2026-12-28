@@ -11,7 +11,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.config import settings
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
-from core.exceptions import InvalidVariantIdError
+from api.schemas import KompegeSolveRequest
+from core.exceptions import (
+    InvalidVariantIdError,
+    KompegeSolveError,
+)
 from core.http import (
     KompegeHttpClient,
     ShkolkovoHttpClient,
@@ -121,6 +125,24 @@ async def get_kompege_variant(variant_id: str):
         }
     except InvalidVariantIdError:
         raise HTTPException(status_code=400, detail="Неверный id варианта")
+
+
+@app.post("/kompege/variants/{variant_id}/solve")
+async def solve_kompege_variant(
+    variant_id: str,
+    request: KompegeSolveRequest,
+):
+    try:
+        service = KompegeVariantSolverService(client=KompegeHttpClient())
+
+        return await service.auto_solve(
+            variant_id=variant_id,
+            duration_ms=request.duration_ms,
+        )
+    except InvalidVariantIdError:
+        raise HTTPException(status_code=400, detail="Неверный id варианта")
+    except KompegeSolveError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
 
 @app.get("/shkolkovo/variants/{variant_id:path}")

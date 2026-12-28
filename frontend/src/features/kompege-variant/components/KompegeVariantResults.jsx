@@ -1,10 +1,24 @@
 import { VariantResults } from '../../../components/solver';
+import { KompegeSubmission } from './KompegeSubmission';
 import { KompegeTaskCard } from './KompegeTaskCard';
 
-export const KompegeVariantResults = ({ variantData, showTaskInfo }) => (
+export const KompegeVariantResults = ({
+    variantId,
+    variantData,
+    showTaskInfo,
+    getRequestHeaders,
+}) => (
     <VariantResults
         title={variantData.description || 'Вариант Kompege'}
         isDetailed={showTaskInfo}
+        header={(
+            <KompegeSubmission
+                key={variantId}
+                variantId={variantId}
+                variantData={variantData}
+                getRequestHeaders={getRequestHeaders}
+            />
+        )}
     >
         {variantData.tasks.map((task, index) => (
             <KompegeTaskCard

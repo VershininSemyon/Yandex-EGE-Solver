@@ -84,6 +84,7 @@ export const useVariantSolver = ({
         rateLimitSeconds,
         rateLimitMessage,
         handleSubmit,
+        getRequestHeaders,
         isSubmitDisabled:
             isLoading
             || !isBackendAvailable
