@@ -43,7 +43,7 @@ def normalize_shkolkovo_variant_id(variant_id: str) -> str:
     candidate = match.group(1) if match else value
 
     if not SHKOLKOVO_VARIANT_HASH_PATTERN.fullmatch(candidate):
-        raise InvalidVariantIdError
+        raise InvalidVariantIdError("Неверный id варианта")
 
     return candidate
 
@@ -90,7 +90,7 @@ async def get_yandex_variant(variant_id: str):
     try:
         match = YANDEX_VARIANT_ID_PATTERN.search(variant_id)
         if match is None:
-            raise InvalidVariantIdError
+            raise InvalidVariantIdError("Неверный id варианта")
 
         normalized_variant_id = str(UUID(match.group(0)))
         service = YandexVariantSolverService(client=YandexHttpClient())
@@ -105,8 +105,8 @@ async def get_yandex_variant(variant_id: str):
                 for task in variant.tasks
             ],
         }
-    except InvalidVariantIdError:
-        raise HTTPException(status_code=400, detail="Неверный id варианта")
+    except InvalidVariantIdError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
 
 @app.get("/kompege/variants/{variant_id}")
@@ -123,8 +123,8 @@ async def get_kompege_variant(variant_id: str):
                 for task in variant.tasks
             ],
         }
-    except InvalidVariantIdError:
-        raise HTTPException(status_code=400, detail="Неверный id варианта")
+    except InvalidVariantIdError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
 
 @app.post("/kompege/variants/{variant_id}/solve")
@@ -139,9 +139,7 @@ async def solve_kompege_variant(
             variant_id=variant_id,
             duration_ms=request.duration_ms,
         )
-    except InvalidVariantIdError:
-        raise HTTPException(status_code=400, detail="Неверный id варианта")
-    except KompegeSolveError as error:
+    except (InvalidVariantIdError, KompegeSolveError) as error:
         raise HTTPException(status_code=400, detail=str(error))
 
 
@@ -161,8 +159,8 @@ async def get_shkolkovo_variant(variant_id: str):
                 for task in variant.tasks
             ],
         }
-    except InvalidVariantIdError:
-        raise HTTPException(status_code=400, detail="Неверный id варианта")
+    except InvalidVariantIdError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
 
 if __name__ == "__main__":

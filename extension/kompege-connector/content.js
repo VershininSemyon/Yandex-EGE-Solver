@@ -1,5 +1,9 @@
 (() => {
-    const ALLOWED_HOSTS = new Set(['localhost', '127.0.0.1']);
+    const ALLOWED_HOSTS = new Set([
+        'localhost',
+        '127.0.0.1',
+        'yandex-ege-solver.onrender.com',
+    ]);
     const PAGE_SOURCE = 'ege-solver';
     const EXTENSION_SOURCE = 'kompege-connector';
     const REQUEST_TYPE = 'KOMPEGE_EXTENSION_REQUEST';

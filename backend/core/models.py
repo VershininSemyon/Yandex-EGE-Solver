@@ -128,39 +128,26 @@ class KompegeTask:
 class KompegeVariant:
     description: str
     tasks: list[KompegeTask]
-    kim: int = 0
-    hide_answer: bool = False
+    kim: int
+    hide_answer: bool
 
     @classmethod
     def from_raw(cls, raw: dict) -> KompegeVariant:
         tasks = []
-        seen_tasks = set()
 
         for task in raw.get("tasks", []):
             if task.get("id") is None:
                 continue
 
-            candidates = [
-                task,
-                *[
-                    {
-                        **subtask,
-                        "comment": task.get("comment"),
-                        "difficulty": task.get("difficulty"),
-                    }
-                    for subtask in task.get("subTask") or []
-                ],
-            ]
+            tasks.append(KompegeTask.from_raw(task))
 
-            for candidate in candidates:
-                task_key = (
-                    candidate.get("number"),
-                    candidate.get("taskId"),
-                )
-                if task_key in seen_tasks:
-                    continue
-                seen_tasks.add(task_key)
-                tasks.append(KompegeTask.from_raw(candidate))
+            for subtask in task.get("subTask"):
+                tasks.append(KompegeTask.from_raw({
+                    **subtask,
+                    "system_uuid": task.get("id"),
+                    "comment": task.get("comment"),
+                    "difficulty": task.get("difficulty")
+                }))
 
         return cls(
             description=raw.get("description", ""),

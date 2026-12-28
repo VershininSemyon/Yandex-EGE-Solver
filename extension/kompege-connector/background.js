@@ -1,8 +1,13 @@
 const KOMPEGE_TAB_URL = 'https://kompege.ru/*';
+const PRODUCTION_APP_ORIGIN = 'https://yandex-ege-solver.onrender.com';
 
 const isAllowedAppUrl = (value) => {
     try {
         const url = new URL(value);
+
+        if (url.origin === PRODUCTION_APP_ORIGIN) {
+            return true;
+        }
 
         return (
             (url.protocol === 'http:' || url.protocol === 'https:')

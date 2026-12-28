@@ -44,7 +44,7 @@ class AiohttpClient(BaseHttpClient):
             params=query_params,
         ) as response:
             if response.status == 404:
-                raise InvalidVariantIdError
+                raise InvalidVariantIdError("Вариант не найден")
             else:
                 response.raise_for_status()
 
@@ -64,7 +64,7 @@ class AiohttpClient(BaseHttpClient):
             json=payload,
         ) as response:
             if response.status == 404:
-                raise InvalidVariantIdError
+                raise InvalidVariantIdError("Вариант не найден")
             else:
                 response.raise_for_status()
 
@@ -200,7 +200,7 @@ class ShkolkovoHttpClient(AiohttpClient):
         solution_hash = result.get("SolutionHash")
 
         if not start_response.get("success") or not solution_hash:
-            raise InvalidVariantIdError
+            raise InvalidVariantIdError("Неверный id варианта")
 
         await self.solve_variant(str(solution_hash))
 
@@ -217,7 +217,7 @@ class ShkolkovoHttpClient(AiohttpClient):
             variant,
             dict,
         ):
-            raise InvalidVariantIdError
+            raise InvalidVariantIdError("Неверный id варианта")
 
         questions = variant.get("Questions") or []
         has_answers = any(
@@ -235,6 +235,6 @@ class ShkolkovoHttpClient(AiohttpClient):
                 variant,
                 dict,
             ):
-                raise InvalidVariantIdError
+                raise InvalidVariantIdError("Неверный id варианта")
 
         return variant
