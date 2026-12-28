@@ -329,12 +329,12 @@ export const KompegeSubmission = ({
                     : statusText}
             </div>
             <div className="kompege-submission-actions">
-                {extensionStatus === 'ready' && (
+                {extensionStatus === 'READY' && (
                     <Button type="button" onClick={openModal}>
                         Авторешить и отправить
                     </Button>
                 )}
-                {extensionStatus !== 'ready' && extensionStatus !== 'checking' && (
+                {extensionStatus !== 'READY' && extensionStatus !== 'checking' && (
                     <button
                         type="button"
                         className="btn btn-secondary"
