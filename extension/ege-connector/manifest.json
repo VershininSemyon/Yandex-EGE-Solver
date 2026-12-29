@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Kompege Connector",
+  "name": "EGE Connector",
   "version": "1.1.0",
   "description": "Отправка ответов из Yandex EGE Solver в Kompege и Yandex Education",
   "permissions": [
@@ -15,7 +15,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Kompege Connector"
+    "default_title": "EGE Connector"
   },
   "content_scripts": [
     {

@@ -2034,6 +2034,16 @@ img {
     overflow-wrap: anywhere;
 }
 
+.instructions-download {
+    display: flex;
+}
+
+.instructions-download .btn {
+    width: auto;
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+}
+
 .instructions-list {
     display: flex;
     flex-direction: column;

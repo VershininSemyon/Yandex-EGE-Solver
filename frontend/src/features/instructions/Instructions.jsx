@@ -57,9 +57,22 @@ export const Instructions = () => (
             </h3>
             <p className="instructions-text">
                 Для отправки результата в аккаунты Kompege и Yandex Education
-                нужно установить расширение Kompege Connector:
+                скачайте и установите расширение EGE Connector:
             </p>
+            <div className="instructions-download">
+                <a
+                    className="btn"
+                    href="/ege-connector.zip"
+                    download="ege-connector.zip"
+                >
+                    Скачать EGE Connector
+                </a>
+            </div>
             <ol className="instructions-list">
+                <li>
+                    Скачайте архив <code>ege-connector.zip</code> по кнопке
+                    выше и распакуйте его в постоянную папку.
+                </li>
                 <li>
                     Откройте страницу <code>chrome://extensions</code>.
                 </li>
@@ -68,8 +81,8 @@ export const Instructions = () => (
                 </li>
                 <li>
                     Нажмите <strong>Загрузить распакованное расширение</strong>
-                    {' '}и выберите папку <code>extension/kompege-connector</code>
-                    {' '}из проекта.
+                    {' '}и выберите папку <code>ege-connector</code>,
+                    полученную после распаковки архива.
                 </li>
                 <li>
                     Откройте <code>https://kompege.ru</code> и/или

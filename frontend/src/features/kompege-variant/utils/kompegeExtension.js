@@ -1,7 +1,7 @@
 const PAGE_SOURCE = 'ege-solver';
-const EXTENSION_SOURCE = 'kompege-connector';
-const REQUEST_TYPE = 'KOMPEGE_EXTENSION_REQUEST';
-const RESPONSE_TYPE = 'KOMPEGE_EXTENSION_RESPONSE';
+const EXTENSION_SOURCE = 'ege-connector';
+const REQUEST_TYPE = 'EGE_EXTENSION_REQUEST';
+const RESPONSE_TYPE = 'EGE_EXTENSION_RESPONSE';
 
 const pendingRequests = new Map();
 let isListenerInstalled = false;
@@ -119,7 +119,7 @@ export const sendKompegeResult = async (payload) => {
         return {
             ok: false,
             error: 'EXTENSION_NOT_INSTALLED',
-            message: 'Расширение Kompege Connector не установлено',
+            message: 'Расширение EGE Connector не установлено',
         };
     }
 
@@ -143,7 +143,7 @@ export const getKompegeExtensionErrorMessage = (result) => {
 
     switch (result.error) {
         case 'EXTENSION_NOT_INSTALLED':
-            return 'Расширение Kompege Connector не установлено';
+            return 'Расширение EGE Connector не установлено';
         case 'EXTENSION_UNAVAILABLE':
         case 'EXTENSION_TIMEOUT':
             return 'Расширение установлено, но недоступно';

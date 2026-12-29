@@ -10,7 +10,7 @@ import {
 } from '../utils/kompegeExtension';
 
 const STATUS_MESSAGES = {
-    NOT_INSTALLED: 'Расширение Kompege Connector не установлено. Установите его из папки extension/kompege-connector и обновите страницу.',
+    NOT_INSTALLED: 'Расширение EGE Connector не установлено. Установите его по инструкции и обновите страницу.',
     UNAVAILABLE: 'Расширение установлено, но недоступно. Обновите вкладку Kompege и попробуйте снова.',
     NO_KOMPEGE_TAB: 'Откройте kompege.ru в отдельной вкладке и войдите в аккаунт.',
     NOT_AUTHORIZED: 'Вы не авторизованы в Kompege. Войдите в аккаунт на открытой вкладке kompege.ru.',

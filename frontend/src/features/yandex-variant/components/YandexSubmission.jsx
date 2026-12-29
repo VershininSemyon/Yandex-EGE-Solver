@@ -10,7 +10,7 @@ import {
 } from '../utils/yandexExtension';
 
 const STATUS_MESSAGES = {
-    NOT_INSTALLED: 'Расширение не установлено. Установите его из папки extension/kompege-connector и обновите страницу.',
+    NOT_INSTALLED: 'Расширение EGE Connector не установлено. Установите его по инструкции и обновите страницу.',
     UNAVAILABLE: 'Расширение установлено, но недоступно. Обновите вкладку Yandex и попробуйте снова.',
     NO_YANDEX_TAB: 'Откройте education.yandex.ru в отдельной вкладке и войдите в аккаунт.',
     NOT_AUTHORIZED: 'Вы не авторизованы в Yandex. Войдите в аккаунт на открытой вкладке education.yandex.ru.',

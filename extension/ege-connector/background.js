@@ -479,7 +479,7 @@ const executeOnKompegeTab = async (tabId, payload) => {
         target: { tabId },
         func: (requestPayload) => new Promise((resolve) => {
             const requestSource = 'ege-solver-kompege-bridge';
-            const responseSource = 'kompege-connector';
+            const responseSource = 'ege-connector';
             const requestType = 'KOMPEGE_PAGE_SEND_RESULT';
             const responseType = 'KOMPEGE_PAGE_RESULT';
             const requestId = crypto.randomUUID();

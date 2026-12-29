@@ -6,7 +6,7 @@
     window.__egeSolverKompegeBridgeLoaded = true;
 
     const REQUEST_SOURCE = 'ege-solver-kompege-bridge';
-    const RESPONSE_SOURCE = 'kompege-connector';
+    const RESPONSE_SOURCE = 'ege-connector';
     const REQUEST_TYPE = 'KOMPEGE_PAGE_SEND_RESULT';
     const RESPONSE_TYPE = 'KOMPEGE_PAGE_RESULT';
     const RESULT_URL = 'https://kompege.ru/api/v1/result';

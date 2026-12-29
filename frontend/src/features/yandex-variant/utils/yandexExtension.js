@@ -1,7 +1,7 @@
 const PAGE_SOURCE = 'ege-solver';
-const EXTENSION_SOURCE = 'kompege-connector';
-const REQUEST_TYPE = 'KOMPEGE_EXTENSION_REQUEST';
-const RESPONSE_TYPE = 'KOMPEGE_EXTENSION_RESPONSE';
+const EXTENSION_SOURCE = 'ege-connector';
+const REQUEST_TYPE = 'EGE_EXTENSION_REQUEST';
+const RESPONSE_TYPE = 'EGE_EXTENSION_RESPONSE';
 
 const pendingRequests = new Map();
 let isListenerInstalled = false;
