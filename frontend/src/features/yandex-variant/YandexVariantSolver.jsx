@@ -50,8 +50,10 @@ export const YandexVariantSolver = ({ isBackendAvailable }) => {
             />
             {solver.variantData && (
                 <YandexVariantResults
+                    variantId={solver.variantId.trim()}
                     variantData={solver.variantData}
                     showTaskInfo={showTaskInfo}
+                    getRequestHeaders={solver.getRequestHeaders}
                 />
             )}
         </Card>

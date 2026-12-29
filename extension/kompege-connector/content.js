@@ -8,7 +8,13 @@
     const EXTENSION_SOURCE = 'kompege-connector';
     const REQUEST_TYPE = 'KOMPEGE_EXTENSION_REQUEST';
     const RESPONSE_TYPE = 'KOMPEGE_EXTENSION_RESPONSE';
-    const ACTIONS = new Set(['PING', 'GET_STATUS', 'SEND_RESULT']);
+    const ACTIONS = new Set([
+        'PING',
+        'GET_STATUS',
+        'SEND_RESULT',
+        'YANDEX_GET_STATUS',
+        'YANDEX_SEND_RESULT',
+    ]);
 
     const { protocol, hostname, origin } = window.location;
 
@@ -39,7 +45,11 @@
 
         const message = action === 'GET_STATUS'
             ? { type: 'GET_STATUS' }
-            : { type: 'SEND_RESULT', payload };
+            : action === 'YANDEX_GET_STATUS'
+                ? { type: 'YANDEX_GET_STATUS' }
+                : action === 'YANDEX_SEND_RESULT'
+                    ? { type: 'YANDEX_SEND_RESULT', payload }
+                    : { type: 'SEND_RESULT', payload };
 
         try {
             chrome.runtime.sendMessage(message, (response) => {

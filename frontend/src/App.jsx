@@ -15,14 +15,14 @@ import { useTheme } from './hooks/useTheme';
 import './App.css';
 
 const APP_TABS = [
+    { id: 'instructions', label: 'Инструкция' },
     { id: 'yandex-variant', label: 'Yandex Вариант' },
     { id: 'kompege-variant', label: 'Kompege Вариант' },
     { id: 'shkolkovo-variant', label: 'Shkolkovo Вариант' },
-    { id: 'instructions', label: 'Инструкция' },
 ];
 
 function App() {
-    const [activeTab, setActiveTab] = useState('yandex-variant');
+    const [activeTab, setActiveTab] = useState('instructions');
     const [theme, setTheme] = useTheme();
     const isBackendAvailable = useBackendHealth();
 

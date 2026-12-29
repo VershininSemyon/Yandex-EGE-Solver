@@ -28,7 +28,7 @@ export const KompegeVariantSolver = ({ isBackendAvailable }) => {
             <VariantSearchForm
                 onSubmit={solver.handleSubmit}
                 inputId="kompege-variant-id"
-                inputLabel="ID варианта (например: 25250734)"
+                inputLabel="ID варианта"
                 inputPlaceholder="Введите id"
                 variantId={solver.variantId}
                 onVariantIdChange={solver.setVariantId}

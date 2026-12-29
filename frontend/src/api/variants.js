@@ -3,6 +3,18 @@ export const fetchYandexVariant = (variantId, headers) => fetch(
     { headers },
 );
 
+export const solveYandexVariant = (variantId, hour, minute, headers) => fetch(
+    `/api/yandex/variants/${encodeURIComponent(variantId)}/solve`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            ...headers,
+        },
+        body: JSON.stringify({ hour, minute }),
+    },
+);
+
 export const fetchKompegeVariant = (variantId, headers) => fetch(
     `/api/kompege/variants/${encodeURIComponent(variantId)}`,
     { headers },

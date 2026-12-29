@@ -11,3 +11,7 @@ class InvalidVariantIdError(AppError):
 class KompegeSolveError(AppError):
     pass
 
+
+class YandexSolveError(AppError):
+    pass
+

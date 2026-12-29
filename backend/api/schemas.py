@@ -3,7 +3,7 @@ from typing import Self
 from pydantic import BaseModel, Field, model_validator
 
 
-class KompegeSolveRequest(BaseModel):
+class SolveRequest(BaseModel):
     hour: int = Field(ge=0)
     minute: int = Field(ge=0, le=59)
 
@@ -16,3 +16,11 @@ class KompegeSolveRequest(BaseModel):
     @property
     def duration_ms(self) -> int:
         return (self.hour * 60 + self.minute) * 60 * 1000
+
+
+class KompegeSolveRequest(SolveRequest):
+    pass
+
+
+class YandexSolveRequest(SolveRequest):
+    pass

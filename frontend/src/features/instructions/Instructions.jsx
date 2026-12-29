@@ -53,11 +53,11 @@ export const Instructions = () => (
 
         <section className="instructions-section">
             <h3 className="instructions-section-title">
-                Авторешение в Kompege
+                Авторешение в Kompege и Yandex
             </h3>
             <p className="instructions-text">
-                Для отправки результата в аккаунт Kompege нужно установить
-                расширение Kompege Connector:
+                Для отправки результата в аккаунты Kompege и Yandex Education
+                нужно установить расширение Kompege Connector:
             </p>
             <ol className="instructions-list">
                 <li>
@@ -72,17 +72,23 @@ export const Instructions = () => (
                     {' '}из проекта.
                 </li>
                 <li>
-                    Откройте <code>https://kompege.ru</code> в отдельной
-                    вкладке и войдите в аккаунт Kompege.
+                    Откройте <code>https://kompege.ru</code> и/или
+                    {' '}<code>https://education.yandex.ru</code> в отдельной
+                    вкладке и войдите в аккаунт нужного сервиса.
                 </li>
             </ol>
             <p className="instructions-text">
-                Затем на вкладке <strong>Kompege Вариант</strong> введите ID
-                варианта, нажмите <strong>Получить ответы</strong>, а в блоке
-                {' '}<strong>Авторешение в Kompege</strong> выберите
+                Для Kompege на вкладке <strong>Kompege Вариант</strong> введите
+                ID варианта, нажмите <strong>Получить ответы</strong>, а в
+                блоке <strong>Авторешение в Kompege</strong> выберите
+                {' '}<strong>Авторешить и отправить</strong>. Для Yandex
+                на вкладке <strong>Yandex Вариант</strong> введите ID или
+                ссылку, получите ответы и в блоке
+                {' '}<strong>Авторешение в Yandex</strong> выберите
                 {' '}<strong>Авторешить и отправить</strong>. Укажите часы
                 и минуты решения и подтвердите отправку. Без авторизации
-                на открытой вкладке Kompege отправка недоступна.
+                на открытой вкладке Kompege или education.yandex.ru отправка
+                в соответствующий сервис недоступна.
             </p>
         </section>
     </Card>

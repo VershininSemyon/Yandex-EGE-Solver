@@ -1,6 +1,8 @@
 import logging
+from datetime import datetime, timedelta, timezone
+from typing import Any
 
-from core.exceptions import KompegeSolveError
+from core.exceptions import KompegeSolveError, YandexSolveError
 from core.http import (
     KompegeHttpClient,
     ShkolkovoHttpClient,
@@ -16,6 +18,16 @@ logger = logging.getLogger(__name__)
 
 
 class YandexVariantSolverService:
+    _SUPPORTED_ANSWER_TYPES = (
+        "text_match",
+        "one_of_match",
+        "ege_two_inputs_match",
+        "table_match",
+        "ege_four_inputs_match",
+        "truth_table",
+        "self_test_result",
+    )
+
     def __init__(self, client: YandexHttpClient) -> None:
         self._client = client
 
@@ -29,6 +41,110 @@ class YandexVariantSolverService:
         )
 
         return variant
+
+    async def auto_solve(
+        self,
+        variant_id: str,
+        subject_id: str,
+        duration_ms: int,
+    ) -> dict[str, Any]:
+        raw = await self._client.get_variant(variant_id)
+
+        return self._build_result_payload(
+            raw=raw,
+            variant_id=variant_id,
+            subject_id=subject_id,
+            duration_ms=duration_ms,
+        )
+
+    @classmethod
+    def _extract_user_attempt(cls, raw_task: dict) -> Any | None:
+        markup = raw_task.get("markup") or {}
+        answer_controls = markup.get("answer_control_layout") or []
+
+        if not answer_controls:
+            return None
+
+        content = answer_controls[0].get("content") or {}
+        answer_type = content.get("type")
+
+        if answer_type not in cls._SUPPORTED_ANSWER_TYPES:
+            return None
+
+        correct_answers = content.get("correct_answers")
+
+        if correct_answers is None:
+            return None
+
+        if answer_type == "ege_two_inputs_match" and isinstance(
+            correct_answers,
+            list,
+        ):
+            return correct_answers[0] if correct_answers else None
+
+        return correct_answers
+
+    @staticmethod
+    def _format_datetime(value: datetime) -> str:
+        return value.astimezone(timezone.utc).isoformat(
+            timespec="milliseconds",
+        ).replace("+00:00", "Z")
+
+    @classmethod
+    def _build_date_range(cls, duration_ms: int) -> tuple[str, str]:
+        date_finished = datetime.now(timezone.utc)
+        date_started = date_finished - timedelta(milliseconds=duration_ms)
+
+        return (
+            cls._format_datetime(date_started),
+            cls._format_datetime(date_finished),
+        )
+
+    @classmethod
+    def _build_result_payload(
+        cls,
+        raw: dict,
+        variant_id: str,
+        subject_id: str,
+        duration_ms: int,
+    ) -> dict[str, Any]:
+        task_attempts = []
+
+        for raw_task in raw.get("tasks") or []:
+            if not isinstance(raw_task, dict):
+                continue
+
+            task_id = raw_task.get("task_id")
+
+            if not task_id:
+                continue
+
+            user_attempt = cls._extract_user_attempt(raw_task)
+
+            if user_attempt is None:
+                continue
+
+            task_attempts.append({
+                "taskId": str(task_id),
+                "userAttempt": user_attempt,
+                "solution": "",
+            })
+
+        if not task_attempts:
+            raise YandexSolveError(
+                "В варианте отсутствуют правильные ответы"
+            )
+
+        date_started, date_finished = cls._build_date_range(duration_ms)
+
+        return {
+            "type": "make_variant_attempt_request",
+            "subject_id": subject_id,
+            "variantId": str(raw.get("id") or variant_id),
+            "dateStarted": date_started,
+            "dateFinished": date_finished,
+            "taskAttempts": task_attempts,
+        }
 
 
 class KompegeVariantSolverService:

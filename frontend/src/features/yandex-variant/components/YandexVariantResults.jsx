@@ -1,10 +1,24 @@
 import { VariantResults } from '../../../components/solver';
+import { YandexSubmission } from './YandexSubmission';
 import { YandexTaskCard } from './YandexTaskCard';
 
-export const YandexVariantResults = ({ variantData, showTaskInfo }) => (
+export const YandexVariantResults = ({
+    variantId,
+    variantData,
+    showTaskInfo,
+    getRequestHeaders,
+}) => (
     <VariantResults
         title={variantData.title || 'Без названия'}
         isDetailed={showTaskInfo}
+        header={(
+            <YandexSubmission
+                key={variantId}
+                variantId={variantId}
+                variantData={variantData}
+                getRequestHeaders={getRequestHeaders}
+            />
+        )}
     >
         {variantData.tasks.map((task, index) => (
             <YandexTaskCard
