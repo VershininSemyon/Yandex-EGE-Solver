@@ -13,3 +13,12 @@ pre { background: #edf0eb; padding: 12px; border-radius: 8px; }
 blockquote { border-left: 3px solid #a6bfb0; margin: 12px 0; padding: 0 16px; }
 .graph-container { max-width: 100%; }
 .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* Keep numeric cells and formula columns intact; wide tables scroll locally. */
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1em 0; -webkit-overflow-scrolling: touch; }
+.html-content table { display: table; width: max-content; min-width: 0; max-width: none; table-layout: auto; overflow-wrap: normal; }
+.html-content th, .html-content td { white-space: nowrap; word-break: normal; overflow-wrap: normal; min-width: 2.2em; }
+.html-content img.math-display { display: inline-block; padding: 0; }
+.html-content .math-display { margin: .65em 0; }
+.html-content img { object-fit: contain; }
+.image-error { display: inline-block; white-space: pre-wrap; color: #784d20; background: #fff3dc; padding: 4px 8px; border-radius: 4px; }
