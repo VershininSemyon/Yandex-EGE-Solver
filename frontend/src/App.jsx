@@ -16,7 +16,7 @@ import './App.css';
 import './features/theme/studio.css';
 
 const APP_TABS = [
-    { id: 'instructions', label: 'Инструкция' },
+    { id: 'instructions', label: 'О платформе' },
     { id: 'yandex-variant', label: 'Yandex Вариант' },
     { id: 'kompege-variant', label: 'Kompege Вариант' },
     { id: 'shkolkovo-variant', label: 'Shkolkovo Вариант' },

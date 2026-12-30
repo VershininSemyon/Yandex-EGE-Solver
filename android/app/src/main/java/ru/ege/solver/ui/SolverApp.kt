@@ -37,7 +37,7 @@ import ru.ege.solver.data.*
             navigationIcon = { if (model.selectedTask != null) TextButton(onClick = { model.selectedTask = null }) { Text("Назад") } },
             actions = { if (model.selectedTask == null) TextButton(onClick = { model.navigate(if (model.page == "settings") "solver" else "settings") }) { Text(if (model.page == "settings") "Готово" else "Темы") } }) },
         bottomBar = { if (model.selectedTask == null) NavigationBar {
-            listOf("solver" to "Варианты", "help" to "Инструкция").forEach { (id, label) ->
+            listOf("solver" to "Варианты", "help" to "О платформе").forEach { (id, label) ->
                 NavigationBarItem(selected = model.page == id, onClick = { model.navigate(id) }, icon = { Text(if (id == "solver") "≡" else "?") }, label = { Text(label) })
             }
         } }
@@ -144,18 +144,42 @@ import ru.ege.solver.data.*
     }
 }
 @Composable private fun Help() {
-    val sections = listOf(
-        "Как пользоваться" to "Выберите источник, вставьте ID или полную ссылку и нажмите «Получить ответы». Нажатие на ответ копирует его. Кнопка «Открыть разбор» показывает условие и решение.",
-        "Yandex" to "Поддерживаются UUID и ссылки на варианты Education Yandex, включая информатику и математику. Например: ecbde317-ebc9-46cc-8443-1d0f284e2ad4.",
-        "KomEGE" to "Вставьте числовой ID или ссылку вида https://kompege.ru/variant?kim=25223909.",
-        "Школково" to "Вставьте хеш варианта или ссылку вида https://3.shkolkovo.online/solve-variant/ХЕШ/to-start. Разборы показываются на светлой поверхности для читаемости формул и схем.",
-        "Пробуждение сервера" to "После простоя сервер Render запускается около минуты. Дождитесь статуса «Сервер готов». Если подключение не удалось, проверьте интернет и нажмите «Повторить».",
-        "Ограничения" to "Лимит общий для одного IP и действует также на сайте. Неудачные запросы тоже могут учитываться сервером. При наличии пароля укажите его в разделе безлимитного доступа.",
-        "О приложении" to "Приложение получает ответы и решения из существующего API EGE Solver. Отправка результатов в аккаунты внешних сервисов здесь не предусмотрена."
+    val providers = listOf(
+        Triple("Yandex", "https://education.yandex.ru/ege/inf/collections/ecbde317-ebc9-46cc-8443-1d0f284e2ad4/task/1?start=1&from=assignment", "ecbde317-ebc9-46cc-8443-1d0f284e2ad4"),
+        Triple("Kompege", "https://kompege.ru/variant?kim=25246763", "25246763"),
+        Triple("Shkolkovo", "https://3.shkolkovo.online/solve-variant/mPHgPQDJdlNqJMQTklgmcGt/to-start", "mPHgPQDJdlNqJMQTklgmcGt")
     )
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        itemsIndexed(sections) { _, section -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(section.first, style = MaterialTheme.typography.titleLarge); Text(section.second)
-        } } }
+        item {
+            Text("О платформе", style = MaterialTheme.typography.headlineLarge)
+            Spacer(Modifier.height(20.dp))
+            Text("1. Получение ответов", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(8.dp))
+            Text("Выберите платформу, вставьте ссылку или ID варианта и нажмите «Получить ответы». Можно получить только ответы или включить подробности и открыть разбор: условия, информацию и решения заданий. Нажатие на ответ копирует его.")
+        }
+        itemsIndexed(providers) { _, provider ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(provider.first, style = MaterialTheme.typography.titleLarge)
+                    Text("Пример ссылки на вариант:")
+                    androidx.compose.foundation.text.selection.SelectionContainer {
+                        Text(provider.second, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text("Можно вставить только его ID:")
+                    androidx.compose.foundation.text.selection.SelectionContainer {
+                        Text(provider.third, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                    }
+                    Text("Для ${provider.first} доступны получение ответов и просмотр условий, информации и решений заданий, если они есть у источника.")
+                }
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("2. Авторешение", style = MaterialTheme.typography.titleLarge)
+                    Text("Авторешение в мобильном приложении недоступно. Отправить результат в аккаунт Yandex или Kompege можно на сайте EGE Solver через расширение EGE Connector на ноутбуке или ПК.")
+                }
+            }
+        }
     }
 }

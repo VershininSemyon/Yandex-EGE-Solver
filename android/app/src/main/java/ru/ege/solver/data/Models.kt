@@ -4,7 +4,7 @@ import org.json.JSONObject
 
 enum class Provider(val title: String, val route: String, val hint: String) {
     YANDEX("Yandex", "yandex", "UUID или ссылка на вариант"),
-    KOMPEGE("KomEGE", "kompege", "ID или ссылка с параметром kim"),
+    KOMPEGE("Kompege", "kompege", "ID или ссылка с параметром kim"),
     SHKOLKOVO("Школково", "shkolkovo", "Хеш или ссылка на вариант")
 }
 data class Task(val number: Int, val id: String, val answers: List<String>, val text: String,
