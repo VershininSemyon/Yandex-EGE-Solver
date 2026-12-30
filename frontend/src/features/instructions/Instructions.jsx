@@ -5,6 +5,24 @@ export const Instructions = () => (
         <h2 className="instructions-title">Инструкция</h2>
 
         <section className="instructions-section">
+            <h3 className="instructions-section-title">Приложение для Android</h3>
+            <p className="instructions-text">
+                Ответы и разборы Yandex, KomEGE и Школково в отдельном приложении.
+                Android 8.0 и новее. Авторешение доступно на сайте с расширением.
+            </p>
+            <div className="instructions-download">
+                <a className="btn" href="/ege-solver.apk" download="ege-solver.apk">
+                    Скачать для Android
+                </a>
+            </div>
+            <p className="instructions-text">
+                Откройте скачанный APK и при запросе Android разрешите установку
+                для браузера или файлового менеджера. Новые версии устанавливаются
+                поверх предыдущих с сохранением настроек.
+            </p>
+        </section>
+
+        <section className="instructions-section">
             <h3 className="instructions-section-title">Yandex</h3>
             <p className="instructions-text">
                 Вставьте полную ссылку на вариант или задание, например:

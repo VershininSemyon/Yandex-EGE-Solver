@@ -1,0 +1,9 @@
+.gradle/
+build/
+app/build/
+local.properties
+.signing/
+*.iml
+.idea/
+app/src/main/assets/reader/
+app/src/androidTest/assets/live/

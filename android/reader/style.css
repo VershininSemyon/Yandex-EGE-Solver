@@ -1,0 +1,15 @@
+:root { color-scheme: light; font-family: sans-serif; color: #27322e; background: #fafaf7; line-height: 1.8; overflow-wrap: anywhere; }
+body { margin: 0; padding: 18px; }
+* { box-sizing: border-box; }
+img { max-width: 100% !important; height: auto; border: 0; vertical-align: middle; }
+img.math { display: inline-block; margin: 0 .08em; }
+p { margin: .5em 0 1em; }
+a { color: #275f8d; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid #ccd3ce; padding: 8px; }
+th { background: #e9eee9; }
+pre, .math-display, .katex-display { max-width: 100%; overflow-x: auto; padding: 8px 0; }
+pre { background: #edf0eb; padding: 12px; border-radius: 8px; }
+blockquote { border-left: 3px solid #a6bfb0; margin: 12px 0; padding: 0 16px; }
+.graph-container { max-width: 100%; }
+.vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
