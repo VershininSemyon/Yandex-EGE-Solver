@@ -13,6 +13,7 @@ import { YandexVariantSolver } from './features/yandex-variant';
 import { useBackendHealth } from './hooks/useBackendHealth';
 import { useTheme } from './hooks/useTheme';
 import './App.css';
+import './features/theme/studio.css';
 
 const APP_TABS = [
     { id: 'instructions', label: 'Инструкция' },

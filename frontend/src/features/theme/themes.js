@@ -1,22 +1,22 @@
 export const THEMES = [
     {
         id: 'aurora',
-        label: 'Аврора',
+        label: 'Обсерватория',
         colors: ['#8b5cf6', '#22d3ee', '#f472b6'],
     },
     {
         id: 'ocean',
-        label: 'Океан',
+        label: 'Атлантика',
         colors: ['#0ea5e9', '#14b8a6', '#60a5fa'],
     },
     {
         id: 'sunset',
-        label: 'Закат',
+        label: 'Терракота',
         colors: ['#db2777', '#f97316', '#fbbf24'],
     },
     {
         id: 'emerald',
-        label: 'Изумруд',
+        label: 'Ботаника',
         colors: ['#10b981', '#14b8a6', '#84cc16'],
     },
     {
