@@ -20,7 +20,7 @@ const PROVIDERS = [
 
 export const Instructions = () => (
     <Card className="fade-in instructions">
-        <h2 className="instructions-title">О платформе</h2>
+        <h2 className="instructions-title">О приложении</h2>
 
         <section className="instructions-section">
             <h3 className="instructions-section-title">1. Получение ответов</h3>
@@ -46,7 +46,23 @@ export const Instructions = () => (
         </section>
 
         <section className="instructions-section">
-            <h3 className="instructions-section-title">2. Авторешение</h3>
+            <h3 className="instructions-section-title">2. Сохранение решений</h3>
+            <p className="instructions-text">
+                После получения ответов вариант автоматически сохраняется во вкладке
+                «Мои решения». В списке указаны платформа, ID варианта, число заданий
+                и дата сохранения. Нажмите «Посмотреть», чтобы снова открыть ответы
+                и доступные разборы, или «Удалить», чтобы убрать запись из истории.
+                Просмотр сохранённых решений не расходует лимит получения ответов.
+            </p>
+            <p className="instructions-text">
+                История привязана к внешнему IP-адресу. В одной сети сайт и приложение
+                могут видеть общий список, а при смене сети список может измениться.
+                Для просмотра нужен интернет: ответы повторно загружаются у источника.
+            </p>
+        </section>
+
+        <section className="instructions-section">
+            <h3 className="instructions-section-title">3. Авторешение</h3>
             <p className="instructions-text">
                 Отправка результатов в Yandex и Kompege доступна через расширение
                 EGE Connector только на ноутбуках и ПК. В Chrome на телефоне
@@ -79,7 +95,7 @@ export const Instructions = () => (
         </section>
 
         <section className="instructions-section">
-            <h3 className="instructions-section-title">3. Мобильное приложение</h3>
+            <h3 className="instructions-section-title">4. Мобильное приложение</h3>
             <p className="instructions-text">
                 Приложение для Android 8.0 и новее позволяет получать ответы
                 Yandex, Kompege и Shkolkovo, смотреть условия, информацию

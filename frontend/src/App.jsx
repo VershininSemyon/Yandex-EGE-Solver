@@ -10,16 +10,18 @@ import { Instructions } from './features/instructions';
 import { KompegeVariantSolver } from './features/kompege-variant';
 import { ShkolkovoVariantSolver } from './features/shkolkovo-variant';
 import { YandexVariantSolver } from './features/yandex-variant';
+import { MySolutions } from './features/solutions/MySolutions';
 import { useBackendHealth } from './hooks/useBackendHealth';
 import { useTheme } from './hooks/useTheme';
 import './App.css';
 import './features/theme/studio.css';
 
 const APP_TABS = [
-    { id: 'instructions', label: 'О платформе' },
+    { id: 'instructions', label: 'О приложении' },
     { id: 'yandex-variant', label: 'Yandex Вариант' },
     { id: 'kompege-variant', label: 'Kompege Вариант' },
     { id: 'shkolkovo-variant', label: 'Shkolkovo Вариант' },
+    { id: 'solutions', label: 'Мои решения' },
 ];
 
 function App() {
@@ -37,6 +39,8 @@ function App() {
                 return <ShkolkovoVariantSolver isBackendAvailable={isBackendAvailable} />;
             case 'instructions':
                 return <Instructions />;
+            case 'solutions':
+                return <MySolutions isBackendAvailable={isBackendAvailable} />;
             default:
                 return null;
         }

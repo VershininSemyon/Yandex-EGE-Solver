@@ -29,12 +29,32 @@ class SolverViewModel(app: Application, private val saved: SavedStateHandle) : A
     var remaining by mutableStateOf(0L); private set
     var detailed by mutableStateOf(saved.get<Boolean>("detailed") ?: false); private set
     var page by mutableStateOf(saved.get<String>("page") ?: "solver"); private set
+    var solutions by mutableStateOf<List<Solution>>(emptyList()); private set
+    var solutionDetails by mutableStateOf<SolutionDetails?>(null); private set
+    var solutionsLoading by mutableStateOf(false); private set
+    var openingSolutionId by mutableStateOf<String?>(null); private set
+    var deletingSolutionId by mutableStateOf<String?>(null); private set
+    var solutionsError by mutableStateOf(""); private set
+    var deleteCandidate by mutableStateOf<Solution?>(null); private set
+    var deleteError by mutableStateOf(""); private set
     private var deadline = 0L
     private var healthJob: Job? = null
     private var fetchJob: Job? = null
     private var timer: Job? = null
+    private var solutionsJob: Job? = null
+    private var solutionJob: Job? = null
     fun changeTheme(index: Int) { theme = index; prefs.edit().putInt("theme", index).apply() }
-    fun navigate(value: String) { page = value; saved["page"] = value }
+    fun navigate(value: String) {
+        if (page == value) return
+        if (page == "solutions") {
+            solutionsJob?.cancel(); solutionJob?.cancel()
+            solutionsLoading = false; openingSolutionId = null
+            solutionDetails = null; selectedTask = null
+            if (deletingSolutionId == null) { deleteCandidate = null; deleteError = "" }
+        }
+        page = value; saved["page"] = value
+        if (value == "solutions" && ready) loadSolutions()
+    }
     fun updateQuery(value: String) { query = value; saved["query-${provider.name}"] = value }
     fun details(value: Boolean) { detailed = value; saved["detailed"] = value }
     fun choose(value: Provider) {
@@ -64,7 +84,7 @@ class SolverViewModel(app: Application, private val saved: SavedStateHandle) : A
                 while (isActive && SystemClock.elapsedRealtime() < until) {
                     health = "Пробуждаем сервер. Обычно это занимает около минуты…"
                     val ok = try { api.health() } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { false }
-                    if (ok) { ready = true; health = "Сервер готов"; return@launch }
+                    if (ok) { ready = true; health = "Сервер готов"; if (page == "solutions") loadSolutions(); return@launch }
                     delay(5000)
                 }
                 health = "Не удалось подключиться. Проверьте интернет и повторите попытку."
@@ -80,6 +100,7 @@ class SolverViewModel(app: Application, private val saved: SavedStateHandle) : A
             try {
                 val result = api.variant(provider, query, password)
                 variant = result; variants[provider] = result
+                if (page == "solutions") loadSolutions()
                 deadline = 0; remaining = 0
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: ApiFailure) {
@@ -88,5 +109,52 @@ class SolverViewModel(app: Application, private val saved: SavedStateHandle) : A
             } catch (_: Exception) { error = "Не удалось загрузить вариант. Проверьте интернет или подключение к серверу." }
             finally { loading = false }
         }
+    }
+    fun loadSolutions() {
+        if (!ready || solutionsLoading || deletingSolutionId != null) return
+        solutionsJob = viewModelScope.launch {
+            solutionsLoading = true; solutionsError = ""
+            try { solutions = api.solutions() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                solutionsError = if (failure is ApiFailure && failure.status == 404) "История решений пока недоступна на сервере. Попробуйте позже."
+                    else solutionError(failure, "Не удалось загрузить решения. Проверьте интернет и повторите попытку.")
+            }
+            finally { if (currentCoroutineContext().job == solutionsJob) solutionsLoading = false }
+        }
+    }
+    fun openSolution(solution: Solution) {
+        if (!ready || openingSolutionId != null || deletingSolutionId != null) return
+        solutionJob = viewModelScope.launch {
+            openingSolutionId = solution.id; solutionsError = ""; selectedTask = null
+            try { solutionDetails = api.solution(solution.id) }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) { solutionsError = solutionError(failure, "Не удалось открыть решение. Проверьте интернет и повторите попытку.") }
+            finally { if (currentCoroutineContext().job == solutionJob) openingSolutionId = null }
+        }
+    }
+    fun closeSolution() { selectedTask = null; solutionDetails = null }
+    fun askDelete(solution: Solution) { if (deletingSolutionId == null) { deleteError = ""; deleteCandidate = solution } }
+    fun dismissDelete() { if (deletingSolutionId == null) { deleteCandidate = null; deleteError = "" } }
+    fun deleteSolution() {
+        val solution = deleteCandidate ?: return
+        if (!ready || deletingSolutionId != null) return
+        viewModelScope.launch {
+            deletingSolutionId = solution.id; deleteError = ""
+            try {
+                try { api.deleteSolution(solution.id) }
+                catch (failure: ApiFailure) { if (failure.status != 404) throw failure }
+                solutions = solutions.filterNot { it.id == solution.id }
+                if (solutionDetails?.solution?.id == solution.id) closeSolution()
+                deleteCandidate = null
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) { deleteError = solutionError(failure, "Не удалось удалить решение. Проверьте интернет и повторите попытку.") }
+            finally { deletingSolutionId = null }
+        }
+    }
+    private fun solutionError(failure: Exception, fallback: String): String = when ((failure as? ApiFailure)?.status) {
+        403 -> "Решение недоступно с текущего IP-адреса. Обновите список."
+        404 -> "Решение не найдено или вариант больше недоступен у источника."
+        else -> if (failure is ApiFailure) failure.message ?: fallback else fallback
     }
 }

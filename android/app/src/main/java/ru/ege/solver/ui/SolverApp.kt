@@ -30,15 +30,17 @@ import ru.ege.solver.data.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun SolverApp(model: SolverViewModel) {
     BackHandler(enabled = model.selectedTask != null || model.page != "solver") {
-        if (model.selectedTask != null) model.selectedTask = null else model.navigate("solver")
+        if (model.selectedTask != null) model.selectedTask = null
+        else if (model.page == "solutions" && model.solutionDetails != null) model.closeSolution()
+        else model.navigate("solver")
     }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(if (model.selectedTask != null) "Задание ${model.selectedTask!!.number}" else "EGE Solver") },
-            navigationIcon = { if (model.selectedTask != null) TextButton(onClick = { model.selectedTask = null }) { Text("Назад") } },
+        topBar = { TopAppBar(title = { Text(if (model.selectedTask != null) "Задание ${model.selectedTask!!.number}" else if (model.page == "solutions") "Мои решения" else "EGE Solver") },
+            navigationIcon = { if (model.selectedTask != null || (model.page == "solutions" && model.solutionDetails != null)) TextButton(onClick = { if (model.selectedTask != null) model.selectedTask = null else model.closeSolution() }) { Text("Назад") } },
             actions = { if (model.selectedTask == null) TextButton(onClick = { model.navigate(if (model.page == "settings") "solver" else "settings") }) { Text(if (model.page == "settings") "Готово" else "Темы") } }) },
         bottomBar = { if (model.selectedTask == null) NavigationBar {
-            listOf("solver" to "Варианты", "help" to "О платформе").forEach { (id, label) ->
-                NavigationBarItem(selected = model.page == id, onClick = { model.navigate(id) }, icon = { Text(if (id == "solver") "≡" else "?") }, label = { Text(label) })
+            listOf("solver" to "Варианты", "solutions" to "Мои решения", "help" to "О приложении").forEach { (id, label) ->
+                NavigationBarItem(selected = model.page == id, onClick = { model.navigate(id) }, icon = { Text(when (id) { "solver" -> "≡"; "solutions" -> "◷"; else -> "?" }) }, label = { Text(label) })
             }
         } }
     ) { padding ->
@@ -46,10 +48,11 @@ import ru.ege.solver.data.*
             val width = if (maxWidth > 840.dp) 840.dp else maxWidth
             Box(Modifier.width(width).fillMaxHeight().align(Alignment.TopCenter)) {
                 val task = model.selectedTask
-                if (task != null) TaskReader(task, model.provider)
+                if (task != null) TaskReader(task, if (model.page == "solutions") model.solutionDetails?.solution?.provider ?: model.provider else model.provider)
                 else when (model.page) {
                     "help" -> Help()
                     "settings" -> Settings(model)
+                    "solutions" -> Solutions(model)
                     else -> Solver(model)
                 }
             }
@@ -112,7 +115,7 @@ import ru.ege.solver.data.*
         }
     }
 }
-@Composable private fun TaskCard(task: Task, detailed: Boolean, onOpen: () -> Unit) {
+@Composable internal fun TaskCard(task: Task, detailed: Boolean, onOpen: () -> Unit) {
     val clipboard = LocalClipboardManager.current
     Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Задание ${task.number}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -151,7 +154,7 @@ import ru.ege.solver.data.*
     )
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            Text("О платформе", style = MaterialTheme.typography.headlineLarge)
+            Text("О приложении", style = MaterialTheme.typography.headlineLarge)
             Spacer(Modifier.height(20.dp))
             Text("1. Получение ответов", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(8.dp))
@@ -176,7 +179,16 @@ import ru.ege.solver.data.*
         item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("2. Авторешение", style = MaterialTheme.typography.titleLarge)
+                    Text("2. Сохранение решений", style = MaterialTheme.typography.titleLarge)
+                    Text("После получения ответов вариант автоматически сохраняется во вкладке «Мои решения». В списке указаны платформа, ID, число заданий и дата сохранения. Нажмите «Посмотреть», чтобы снова открыть ответы и доступные разборы, или «Удалить», чтобы убрать запись из истории. Просмотр сохранённых решений не расходует лимит получения ответов.")
+                    Text("История привязана к внешнему IP-адресу. В одной сети сайт и приложение могут видеть общий список, а при смене сети список может измениться. Для просмотра нужен интернет: ответы повторно загружаются у источника.")
+                }
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("3. Авторешение", style = MaterialTheme.typography.titleLarge)
                     Text("Авторешение в мобильном приложении недоступно. Отправить результат в аккаунт Yandex или Kompege можно на сайте EGE Solver через расширение EGE Connector на ноутбуке или ПК.")
                 }
             }
