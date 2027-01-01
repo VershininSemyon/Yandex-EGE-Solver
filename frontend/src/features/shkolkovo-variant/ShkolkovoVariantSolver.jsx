@@ -50,6 +50,7 @@ export const ShkolkovoVariantSolver = ({ isBackendAvailable }) => {
             />
             {solver.variantData && (
                 <ShkolkovoVariantResults
+                    variantId={solver.loadedVariantId}
                     variantData={solver.variantData}
                     showTaskInfo={showTaskInfo}
                 />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
     AppFooter,
     AppHeader,
@@ -14,6 +14,7 @@ import { useBackendHealth } from './hooks/useBackendHealth';
 import { useTheme } from './hooks/useTheme';
 import './App.css';
 import './features/theme/studio.css';
+import './components/solver/variant-actions.css';
 
 const APP_TABS = [
     { id: 'instructions', label: 'О платформе' },
@@ -26,21 +27,16 @@ function App() {
     const [activeTab, setActiveTab] = useState('instructions');
     const [theme, setTheme] = useTheme();
     const isBackendAvailable = useBackendHealth();
+    const scrollPositions = useRef({});
 
-    const renderContent = () => {
-        switch (activeTab) {
-            case 'yandex-variant':
-                return <YandexVariantSolver isBackendAvailable={isBackendAvailable} />;
-            case 'kompege-variant':
-                return <KompegeVariantSolver isBackendAvailable={isBackendAvailable} />;
-            case 'shkolkovo-variant':
-                return <ShkolkovoVariantSolver isBackendAvailable={isBackendAvailable} />;
-            case 'instructions':
-                return <Instructions />;
-            default:
-                return null;
-        }
+    const changeTab = (tab) => {
+        scrollPositions.current[activeTab] = window.scrollY;
+        setActiveTab(tab);
     };
+
+    useLayoutEffect(() => {
+        window.scrollTo({ top: scrollPositions.current[activeTab] || 0, behavior: 'instant' });
+    }, [activeTab]);
 
     return (
         <>
@@ -61,11 +57,22 @@ function App() {
                 <AppTabs
                     tabs={APP_TABS}
                     activeTab={activeTab}
-                    onTabChange={setActiveTab}
+                    onTabChange={changeTab}
                 />
                 <BackendStatus isAvailable={isBackendAvailable} />
                 <main className="content">
-                    {renderContent()}
+                    <div className="solver-panel" hidden={activeTab !== 'instructions'}>
+                        <Instructions />
+                    </div>
+                    <div className="solver-panel" hidden={activeTab !== 'yandex-variant'}>
+                        <YandexVariantSolver isBackendAvailable={isBackendAvailable} />
+                    </div>
+                    <div className="solver-panel" hidden={activeTab !== 'kompege-variant'}>
+                        <KompegeVariantSolver isBackendAvailable={isBackendAvailable} />
+                    </div>
+                    <div className="solver-panel" hidden={activeTab !== 'shkolkovo-variant'}>
+                        <ShkolkovoVariantSolver isBackendAvailable={isBackendAvailable} />
+                    </div>
                 </main>
                 <AppFooter />
             </div>

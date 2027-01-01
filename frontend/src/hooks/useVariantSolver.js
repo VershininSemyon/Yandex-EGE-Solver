@@ -11,6 +11,7 @@ export const useVariantSolver = ({
 }) => {
     const [variantId, setVariantId] = useState(initialVariantId);
     const [variantData, setVariantData] = useState(null);
+    const [loadedVariantId, setLoadedVariantId] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [rateLimitSeconds, setRateLimitSeconds] = useRateLimit();
@@ -68,6 +69,7 @@ export const useVariantSolver = ({
 
             const data = await response.json();
             setVariantData(data);
+            setLoadedVariantId(trimmedVariantId);
         } catch (err) {
             setError(err.message);
         } finally {
@@ -79,6 +81,7 @@ export const useVariantSolver = ({
         variantId,
         setVariantId,
         variantData,
+        loadedVariantId,
         error,
         isLoading,
         rateLimitSeconds,

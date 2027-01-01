@@ -10,6 +10,9 @@ export const YandexVariantResults = ({
 }) => (
     <VariantResults
         title={variantData.title || 'Без названия'}
+        source="Yandex"
+        variantId={variantId}
+        tasks={variantData.tasks}
         isDetailed={showTaskInfo}
         header={(
             <YandexSubmission

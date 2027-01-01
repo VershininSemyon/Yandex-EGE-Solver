@@ -1,0 +1,158 @@
+.solver-panel[hidden] {
+    display: none !important;
+}
+
+.variant-actions {
+    margin: 1rem 0 1.5rem;
+}
+
+.variant-actions-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.variant-actions-buttons .btn {
+    flex: 1 1 220px;
+    width: auto;
+}
+
+.variant-actions-hint {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.answer-copy {
+    font-family: inherit;
+    border: 1px solid transparent;
+    cursor: copy;
+    text-align: start;
+}
+
+.answer-copy:hover {
+    filter: brightness(1.15);
+}
+
+.answer-copy:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 3px;
+}
+
+.copy-feedback {
+    align-self: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.copy-feedback:empty,
+.print-meta {
+    display: none;
+}
+
+@page {
+    size: A4;
+    margin: 14mm;
+}
+
+@media print {
+    html, body, #root, .app-container, .content, .solver-panel, .card, .result-container {
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    .app-bg,
+    .app-container > :not(.content),
+    .modal-overlay,
+    .solver-panel[hidden],
+    .solver-panel > .card:not(.instructions) > :not(.result-container),
+    .result-container > :not(.variant-title):not(.print-meta):not(.tasks-grid),
+    .copy-feedback {
+        display: none !important;
+    }
+
+    .result-container *, .result-container {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+    }
+
+    .card::before, .card::after,
+    .result-container *::before, .result-container *::after {
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    .variant-title {
+        font-size: 20pt !important;
+        margin: 0 0 6mm !important;
+    }
+
+    .print-meta {
+        display: block;
+        font-size: 10pt;
+        margin: 0 0 6mm;
+        overflow-wrap: anywhere;
+    }
+
+    .tasks-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 3mm !important;
+    }
+
+    .tasks-grid-detailed {
+        display: block !important;
+    }
+
+    .task-card {
+        transform: none !important;
+        overflow: visible !important;
+        break-inside: avoid;
+        border: 1px solid #ccc !important;
+        border-radius: 2mm !important;
+        padding: 3mm !important;
+    }
+
+    .tasks-grid-detailed .task-card {
+        margin-bottom: 4mm;
+    }
+
+    .task-text, .task-section, .task-table-scroll, .katex-display {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .task-card img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .task-card pre {
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere;
+    }
+
+    .answer-copy {
+        border: 1px solid #ccc !important;
+        cursor: default;
+    }
+}

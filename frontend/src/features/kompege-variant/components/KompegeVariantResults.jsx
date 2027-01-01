@@ -10,6 +10,9 @@ export const KompegeVariantResults = ({
 }) => (
     <VariantResults
         title={variantData.description || 'Вариант Kompege'}
+        source="Kompege"
+        variantId={variantId}
+        tasks={variantData.tasks}
         isDetailed={showTaskInfo}
         header={(
             <KompegeSubmission
