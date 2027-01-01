@@ -46,7 +46,7 @@ dependencies {
 tasks.named("preBuild") {
     doFirst {
         check(file("src/main/assets/reader/index.html").exists()) {
-            "Reader assets are missing. Run android/scripts/build-release.sh."
+            "Reader assets are missing. Run android/scripts/build-release.sh or follow android/README.md."
         }
     }
 }

@@ -1,11 +1,6 @@
-
-import uuid
-from datetime import datetime
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
-
-from api.enums import VariantType
+from pydantic import BaseModel, Field, model_validator
 
 
 class SolveRequest(BaseModel):
@@ -29,25 +24,3 @@ class KompegeSolveRequest(SolveRequest):
 
 class YandexSolveRequest(SolveRequest):
     pass
-
-
-class SolutionReadSchema(BaseModel):
-    id: uuid.UUID
-    user_ip: str
-    variant_id: str
-    variant_type: VariantType
-    tasks_count: int
-    created_at: datetime
-
-    model_config = ConfigDict(from_attributes=True)
-
-
-class SolutionCreateSchema(BaseModel):
-    variant_id: str
-    variant_type: VariantType
-    tasks_count: int
-
-
-class SolutionDetailSchema(BaseModel):
-    variant: SolutionReadSchema
-    tasks: dict

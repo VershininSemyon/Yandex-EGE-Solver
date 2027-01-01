@@ -1,5 +1,5 @@
 export const AppTabs = ({ tabs, activeTab, onTabChange }) => (
-    <nav className="tabs" aria-label="Разделы приложения">
+    <nav className="tabs" aria-label="Выбор источника варианта">
         {tabs.map((tab, index) => (
             <button
                 key={tab.id}

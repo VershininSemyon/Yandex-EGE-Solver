@@ -27,17 +27,12 @@ RUN mkdir -p /redis \
 
 FROM redis/redisinsight:3.0.3 AS redisinsight
 
-FROM adminer:4.8.1 AS adminer
-
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y \
     nginx \
     supervisor \
     gettext-base \
-    postgresql \
-    php-cli \
-    php-pgsql \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/log/supervisor /var/log/nginx \
@@ -53,7 +48,6 @@ RUN apt-get update && apt-get install -y \
     && chown -R redisinsight:redisinsight /data
 
 COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html
-COPY --from=adminer /var/www/html /opt/adminer
 COPY --from=redis /redis/ /opt/redis/
 
 COPY --from=redisinsight /usr/local/bin/node /opt/redisinsight/bin/node
@@ -87,10 +81,7 @@ ENV NODE_ENV=production \
     RI_ACCEPT_TERMS_AND_CONDITIONS=true \
     RI_STDOUT_LOGGER=true \
     RI_FILES_LOGGER=false \
-    TRUSTED_PROXY_CIDR=127.0.0.1 \
     PORT=10000
-ENV POSTGRES_HOST=127.0.0.1 PGDATA=/var/lib/postgresql/data ADMINER_DEFAULT_SERVER=127.0.0.1
-VOLUME ["/var/lib/postgresql/data"]
-EXPOSE 10000 5540 8081
+EXPOSE 10000 5540
 
-CMD ["/bin/sh", "-c", "if [ \"$RENDER\" = true ]; then export TRUSTED_PROXY_CIDR=10.0.0.0/8 REAL_IP_HEADER=CF-Connecting-IP; else export REAL_IP_HEADER=X-Forwarded-For; fi && envsubst '$PORT $TRUSTED_PROXY_CIDR $REAL_IP_HEADER' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]
+CMD ["/bin/sh", "-c", "envsubst '$PORT' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]

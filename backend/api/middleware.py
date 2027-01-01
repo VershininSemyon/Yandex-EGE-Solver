@@ -28,7 +28,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         if any(
-            (request.url.path == route or request.url.path.startswith(route + "/"))
+            request.url.path.startswith(route)
             for route in self.excluded_routes
         ):
             return await call_next(request)
@@ -43,7 +43,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             ):
                 return await call_next(request)
 
-        client_ip = request.client.host if request.client else "unknown"
+        client_ip = request.headers.get("X-Real-IP", "").strip()
+        if not client_ip:
+            forwarded_for = request.headers.get("X-Forwarded-For", "")
+            client_ip = forwarded_for.split(",")[0].strip()
+        if not client_ip:
+            client_ip = request.client.host if request.client else "unknown"
 
         redis_key = f"rate_limit:{client_ip}"
 
