@@ -10,23 +10,29 @@ from core.exceptions import (
     KompegeSolveError,
     YandexSolveError,
 )
-from core.http import (
-    KompegeHttpClient,
-    ShkolkovoHttpClient,
-    YandexHttpClient,
-)
-from core.services import (
-    KompegeVariantSolverService,
-    ShkolkovoService,
-    YandexVariantSolverService,
-)
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
+from api.database import engine
+from api.dependencies import (
+    KompegeServiceDep,
+    ShkolkovoServiceDep,
+    SolutionServiceDep,
+    UserIPDep,
+    YandexServiceDep,
+)
+from api.enums import VariantType
+from api.exceptions import SolutionNotFoundError, SolutionOwnershipError
 from api.middleware import RateLimitMiddleware
 from api.redis_manager import redis_manager
-from api.schemas import KompegeSolveRequest, YandexSolveRequest
+from api.schemas import (
+    KompegeSolveRequest,
+    YandexSolveRequest,
+    SolutionCreateSchema,
+    SolutionReadSchema,
+    SolutionDetailSchema,
+)
 
 YANDEX_VARIANT_ID_PATTERN = re.compile(
     r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
@@ -89,10 +95,13 @@ def normalize_shkolkovo_variant_id(variant_id: str) -> str:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await redis_manager.connect()
-    yield
-    await redis_manager.disconnect()
+    try:
+        yield
+    finally:
+        await redis_manager.disconnect()
+        await engine.dispose()
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(lifespan=lifespan, root_path="/api")
 
 app.add_middleware(
     RateLimitMiddleware,
@@ -102,7 +111,8 @@ app.add_middleware(
         "/openapi.json",
         "/docs",
         "/redoc",
-        "/health"
+        "/health",
+        "/solutions"
     ],
     skip_password=settings.RATE_LIMIT_SKIP_PASSWORD.strip(),
 )
@@ -124,12 +134,24 @@ async def health_check() -> dict:
 
 
 @app.get("/yandex/variants/{variant_id:path}")
-async def get_yandex_variant(variant_id: str):
+async def get_yandex_variant(
+    variant_id: str,
+    user_ip: UserIPDep,
+    solution_service: SolutionServiceDep,
+    service: YandexServiceDep,
+):
     try:
         normalized_variant_id = normalize_yandex_variant_id(variant_id)
-        service = YandexVariantSolverService(client=YandexHttpClient())
 
         variant = await service.solve(normalized_variant_id)
+        await solution_service.create_solution(
+            SolutionCreateSchema(
+                variant_id=normalized_variant_id,
+                variant_type=VariantType.YANDEX,
+                tasks_count=len(variant.tasks),
+            ),
+            user_ip,
+        )
 
         return {
             "variant_id": variant.variant_id,
@@ -147,11 +169,11 @@ async def get_yandex_variant(variant_id: str):
 async def solve_yandex_variant(
     variant_id: str,
     request: YandexSolveRequest,
+    service: YandexServiceDep,
 ):
     try:
         normalized_variant_id = normalize_yandex_variant_id(variant_id)
         subject_id = get_yandex_subject_id(variant_id)
-        service = YandexVariantSolverService(client=YandexHttpClient())
 
         return await service.auto_solve(
             variant_id=normalized_variant_id,
@@ -163,12 +185,24 @@ async def solve_yandex_variant(
 
 
 @app.get("/kompege/variants/{variant_id:path}")
-async def get_kompege_variant(variant_id: str):
+async def get_kompege_variant(
+    variant_id: str,
+    user_ip: UserIPDep,
+    solution_service: SolutionServiceDep,
+    service: KompegeServiceDep,
+):
     try:
         normalized_variant_id = normalize_kompege_variant_id(variant_id)
-        service = KompegeVariantSolverService(client=KompegeHttpClient())
 
         variant = await service.solve(normalized_variant_id)
+        await solution_service.create_solution(
+            SolutionCreateSchema(
+                variant_id=normalized_variant_id,
+                variant_type=VariantType.KOMPEGE,
+                tasks_count=len(variant.tasks),
+            ),
+            user_ip,
+        )
 
         return {
             "description": variant.description,
@@ -185,10 +219,10 @@ async def get_kompege_variant(variant_id: str):
 async def solve_kompege_variant(
     variant_id: str,
     request: KompegeSolveRequest,
+    service: KompegeServiceDep,
 ):
     try:
         normalized_variant_id = normalize_kompege_variant_id(variant_id)
-        service = KompegeVariantSolverService(client=KompegeHttpClient())
 
         return await service.auto_solve(
             variant_id=normalized_variant_id,
@@ -199,12 +233,24 @@ async def solve_kompege_variant(
 
 
 @app.get("/shkolkovo/variants/{variant_id:path}")
-async def get_shkolkovo_variant(variant_id: str):
+async def get_shkolkovo_variant(
+    variant_id: str,
+    user_ip: UserIPDep,
+    solution_service: SolutionServiceDep,
+    service: ShkolkovoServiceDep,
+):
     try:
         normalized_variant_id = normalize_shkolkovo_variant_id(variant_id)
-        service = ShkolkovoService(client=ShkolkovoHttpClient())
 
         variant = await service.solve(normalized_variant_id)
+        await solution_service.create_solution(
+            SolutionCreateSchema(
+                variant_id=normalized_variant_id,
+                variant_type=VariantType.SHKOLKOVO,
+                tasks_count=len(variant.tasks),
+            ),
+            user_ip,
+        )
 
         return {
             "variant_id": variant.variant_id,
@@ -216,6 +262,99 @@ async def get_shkolkovo_variant(variant_id: str):
         }
     except InvalidVariantIdError as error:
         raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.get("/solutions", response_model=list[SolutionReadSchema])
+async def get_solutions(user_ip: UserIPDep, service: SolutionServiceDep):
+    return await service.get_user_solutions(user_ip)
+
+
+@app.post("/solutions", response_model=SolutionReadSchema, status_code=201)
+async def create_solution(
+    data: SolutionCreateSchema,
+    user_ip: UserIPDep,
+    service: SolutionServiceDep,
+):
+    normalizers = {
+        VariantType.YANDEX: normalize_yandex_variant_id,
+        VariantType.KOMPEGE: normalize_kompege_variant_id,
+        VariantType.SHKOLKOVO: normalize_shkolkovo_variant_id,
+    }
+    try:
+        variant_id = normalizers[data.variant_type](data.variant_id)
+    except InvalidVariantIdError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    return await service.create_solution(
+        data.model_copy(update={"variant_id": variant_id}),
+        user_ip,
+    )
+
+
+@app.delete("/solutions/{solution_id}", status_code=204)
+async def delete_solution(
+    solution_id: UUID,
+    user_ip: UserIPDep,
+    service: SolutionServiceDep,
+):
+    try:
+        await service.delete_solution(solution_id, user_ip)
+    except SolutionNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+    except SolutionOwnershipError as error:
+        raise HTTPException(status_code=403, detail=str(error))
+
+    return Response(status_code=204)
+
+
+@app.get("/solutions/{solution_id}", response_model=SolutionDetailSchema)
+async def get_solution(
+    solution_id: UUID,
+    user_ip: UserIPDep,
+    service: SolutionServiceDep,
+    yandex_service: YandexServiceDep,
+    kompege_service: KompegeServiceDep,
+    shkolkovo_service: ShkolkovoServiceDep,
+):
+    try:
+        solution = await service.get_solution(solution_id, user_ip)
+    except SolutionNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+    except SolutionOwnershipError as error:
+        raise HTTPException(status_code=403, detail=str(error))
+
+    solvers = {
+        VariantType.YANDEX: yandex_service,
+        VariantType.KOMPEGE: kompege_service,
+        VariantType.SHKOLKOVO: shkolkovo_service,
+    }
+    try:
+        variant = await solvers[solution.variant_type].solve(solution.variant_id)
+    except InvalidVariantIdError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+
+    if solution.variant_type == VariantType.KOMPEGE:
+        tasks = {
+            "description": variant.description,
+            "tasks": [
+                asdict(task)
+                for task in variant.tasks
+            ],
+        }
+    else:
+        tasks = {
+            "variant_id": variant.variant_id,
+            "title": variant.title,
+            "tasks": [
+                asdict(task)
+                for task in variant.tasks
+            ],
+        }
+
+    return {
+        "variant": solution,
+        "tasks": tasks,
+    }
 
 
 if __name__ == "__main__":

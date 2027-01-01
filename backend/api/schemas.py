@@ -46,3 +46,8 @@ class SolutionCreateSchema(BaseModel):
     variant_id: str
     variant_type: VariantType
     tasks_count: int
+
+
+class SolutionDetailSchema(BaseModel):
+    variant: SolutionReadSchema
+    tasks: dict
