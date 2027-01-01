@@ -73,6 +73,7 @@ COPY --from=backend-build /app/backend /app/backend
 ENV PATH="/app/backend/.venv/bin:$PATH"
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf.template
+COPY nginx/render-proxies.conf /etc/nginx/render-proxies.conf.template
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 ENV NODE_ENV=production \
@@ -93,4 +94,4 @@ ENV POSTGRES_HOST=127.0.0.1 PGDATA=/var/lib/postgresql/data ADMINER_DEFAULT_SERV
 VOLUME ["/var/lib/postgresql/data"]
 EXPOSE 10000 5540 8081
 
-CMD ["/bin/sh", "-c", "envsubst '$PORT $TRUSTED_PROXY_CIDR' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]
+CMD ["/bin/sh", "-c", "if [ \"$RENDER\" = true ]; then cp /etc/nginx/render-proxies.conf.template /etc/nginx/render-proxies.conf; else : > /etc/nginx/render-proxies.conf; fi && envsubst '$PORT $TRUSTED_PROXY_CIDR' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf"]
