@@ -26,6 +26,9 @@ import ru.ege.solver.data.*
             if (task.text.isNotBlank()) FilterChip(selected = !solution, onClick = { solution = false }, label = { Text("Условие") })
             if (task.solution.isNotBlank()) FilterChip(selected = solution, onClick = { solution = true }, label = { Text("Решение") })
         }
+        Box(Modifier.padding(horizontal = 12.dp)) {
+            PdfExportButton(Variant("Задание ${task.number}", listOf(task)), provider, detailed = true)
+        }
         if (failed) Row(Modifier.padding(12.dp)) {
             Text("Не удалось открыть разбор", Modifier.weight(1f)); TextButton(onClick = { failed = false; retry++ }) { Text("Повторить") }
         }

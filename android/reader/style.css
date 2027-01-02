@@ -22,3 +22,33 @@ blockquote { border-left: 3px solid #a6bfb0; margin: 12px 0; padding: 0 16px; }
 .html-content .math-display { margin: .65em 0; }
 .html-content img { object-fit: contain; }
 .image-error { display: inline-block; white-space: pre-wrap; color: #784d20; background: #fff3dc; padding: 4px 8px; border-radius: 4px; }
+
+/* A4 uses 10 mm margins in the native print attributes. Keep a stable measure
+   while preparing, regardless of the phone's screen or accessibility text size. */
+.export-mode { background: #fff; color: #17212b; font-size: 11pt; line-height: 1.55; }
+.export-mode body { margin: 0; padding: 0; }
+.export-document { width: 190mm; max-width: none; background: #fff; }
+.export-document header { border-bottom: 2px solid #294faa; padding-bottom: 12px; margin-bottom: 22px; }
+.export-document h1 { font-size: 23pt; line-height: 1.2; margin: 8px 0; }
+.export-document h2 { font-size: 15pt; margin: 0 0 10px; }
+.export-document h3 { font-size: 12pt; margin: 16px 0 8px; }
+.pdf-brand { color: #294faa; font-weight: bold; }
+.pdf-task { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid #d8dfe7; }
+.pdf-answers { white-space: pre-wrap; background: #eef2f7; padding: 10px 12px; border-left: 3px solid #294faa; }
+.pdf-meta { font-size: 9pt; color: #465363; margin: 4px 0; }
+.export-document :is(pre, .math-display, .katex-display, .table-scroll) { overflow: visible; max-height: none; }
+.export-document table { display: table; width: max-content; max-width: none; overflow: visible; }
+.export-document :is(th, td) { white-space: nowrap; }
+.export-document pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.export-document img { max-width: 100% !important; max-height: 240mm; object-fit: contain; }
+.export-document .pdf-fit { width: 100%; margin: 12px 0; break-inside: avoid; }
+.export-document .pdf-fit > * { margin: 0; }
+@media print {
+    .export-mode, .export-mode body { background: #fff; color: #17212b; }
+    .export-document { width: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .export-document :is(h1, h2, h3) { break-after: avoid; page-break-after: avoid; }
+    .export-document :is(img, tr, .pdf-answers, .katex-display) { break-inside: avoid; page-break-inside: avoid; }
+    .export-document :is(p, li) { orphans: 3; widows: 3; }
+    .export-document a { color: #17212b; text-decoration: underline; }
+    .export-document thead { display: table-header-group; }
+}

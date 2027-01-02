@@ -105,6 +105,10 @@ import ru.ege.solver.data.*
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         Text("Подробности заданий", modifier = Modifier.weight(1f)); Switch(checked = model.detailed, onCheckedChange = model::details)
                     }
+                    PdfExportButton(variant, model.provider, model.detailed)
+                    Text(if (model.detailed) "В PDF войдут ответы, условия и решения."
+                        else "В PDF войдут ответы. Включите подробности, чтобы добавить условия и решения.",
+                        style = MaterialTheme.typography.bodySmall)
                     if (variant.tasks.isEmpty()) Text("В этом варианте нет заданий")
                 }
             }
@@ -180,6 +184,10 @@ import ru.ege.solver.data.*
                     Text("Авторешение в мобильном приложении недоступно. Отправить результат в аккаунт Yandex или Kompege можно на сайте EGE Solver через расширение EGE Connector на ноутбуке или ПК.")
                 }
             }
+        }
+        item {
+            Text("3. Экспорт в PDF", style = MaterialTheme.typography.titleLarge)
+            Text("После загрузки варианта нажмите «Экспорт в PDF». Для условий и решений включите «Подробности заданий». В открытом разборе можно экспортировать одно задание целиком. Дождитесь подготовки изображений и формул, затем в системном окне выберите «Сохранить как PDF» и папку для файла.")
         }
     }
 }
