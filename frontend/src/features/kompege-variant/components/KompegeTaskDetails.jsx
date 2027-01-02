@@ -1,4 +1,5 @@
 import { TaskInfoRow, TaskSection } from '../../../components/solver';
+import { KompegeTaskText } from './KompegeTaskText';
 import {
     extractHtmlBody,
     getDifficultyLabel,
@@ -15,17 +16,17 @@ export const KompegeTaskDetails = ({ task }) => (
             <TaskInfoRow label="Комментарий" value={task.comment} />
         )}
         {task.text && (
-            <TaskSection
-                title="Условие"
-                html={extractHtmlBody(task.text)}
-            />
+            <TaskSection title="Условие">
+                <KompegeTaskText html={extractHtmlBody(task.text)} />
+            </TaskSection>
         )}
         {task.solve_text && (
             <TaskSection
                 title="Решение"
                 className="task-solve-text"
-                html={task.solve_text}
-            />
+            >
+                <KompegeTaskText html={task.solve_text} />
+            </TaskSection>
         )}
     </div>
 );
