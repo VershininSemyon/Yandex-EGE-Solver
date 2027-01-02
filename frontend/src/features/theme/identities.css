@@ -1,0 +1,254 @@
+/* Six visual identities. The shell stays in DOM order for keyboard navigation;
+   desktop sidebars use grid, while compact screens return to document flow. */
+:root[data-theme] {
+    --identity-font: 'Golos Text', Arial, sans-serif;
+    --identity-display: var(--identity-font);
+    --identity-motion: observatory-arrive;
+    --identity-duration: .75s;
+}
+:root[data-theme='aurora'] {
+    --identity-font: 'Golos Text', Arial, sans-serif;
+    --identity-display: 'Montserrat', Arial, sans-serif;
+    --studio-accent: #c2acff;
+    --studio-panel: #17152c;
+    --studio-raised: #2e2348;
+    --bg: #0d0b1b;
+    --bg-deep: #0d0b1b;
+    --primary-rgb: 194, 172, 255;
+}
+:root[data-theme='ocean'] {
+    --identity-font: 'Rubik', Arial, sans-serif;
+    --identity-display: 'Rubik', Arial, sans-serif;
+    --identity-motion: atlantic-arrive;
+    --studio-accent: #7de9e0;
+    --studio-panel: #102e3c;
+    --studio-raised: #194657;
+    --bg: #061c29;
+    --bg-deep: #061c29;
+    --primary-rgb: 125, 233, 224;
+}
+:root[data-theme='sunset'] {
+    --identity-font: 'Literata', Georgia, serif;
+    --identity-display: 'Literata', Georgia, serif;
+    --identity-motion: terracotta-arrive;
+    --studio-accent: #ffc293;
+    --studio-panel: #35221e;
+    --studio-raised: #4e3026;
+    --bg: #231714;
+    --bg-deep: #231714;
+    --primary-rgb: 255, 194, 147;
+}
+:root[data-theme='emerald'] {
+    --identity-font: 'Comfortaa', 'Trebuchet MS', sans-serif;
+    --identity-display: 'Comfortaa', 'Trebuchet MS', sans-serif;
+    --identity-motion: botanical-arrive;
+    --studio-accent: #c9e4a0;
+    --studio-panel: #1d3026;
+    --studio-raised: #304937;
+    --bg: #101e18;
+    --bg-deep: #101e18;
+    --primary-rgb: 201, 228, 160;
+}
+:root[data-theme='pearl'] {
+    --identity-font: 'Manrope', Arial, sans-serif;
+    --identity-display: 'Lora', Georgia, serif;
+    --identity-motion: pearl-arrive;
+    --primary: #6754a5;
+    --primary-rgb: 103, 84, 165;
+    --text-muted: #68617c;
+    --gradient-primary: linear-gradient(115deg, #6754a5, #a34f8a);
+}
+:root[data-theme='classic'] {
+    --identity-font: 'IBM Plex Sans', Arial, sans-serif;
+    --identity-display: 'IBM Plex Sans', Arial, sans-serif;
+    --identity-motion: classic-arrive;
+    --identity-duration: .5s;
+    --primary: #294faa;
+    --primary-rgb: 41, 79, 170;
+    --bg: #edf1f7;
+    --text-muted: #536078;
+}
+:root[data-theme] body { font-family: var(--identity-font); }
+:root[data-theme] :is(button, input, select, textarea) { font-family: inherit; }
+:root[data-theme] :is(.app-title, .card h2, .variant-title, .modal-title) { font-family: var(--identity-display); }
+:root[data-theme] .app-title { line-height: 1.12; }
+:root[data-theme] .content { min-width: 0; }
+:root[data-theme] .solver-panel:not([hidden]) {
+    animation: var(--identity-motion) var(--identity-duration) var(--ease) both;
+}
+:root[data-theme] .tabs { max-width: none; }
+:root[data-theme] .tab { min-height: 48px; }
+:root[data-theme] .tab-number { color: var(--text-muted); }
+:root[data-theme] .tab.active .tab-number { color: inherit; opacity: .7; }
+:root[data-theme] .theme-switcher-label { letter-spacing: .03em; text-transform: none; }
+:root[data-theme] .theme-swatch { min-width: 32px; min-height: 32px; }
+:root[data-theme] .theme-swatch:hover { transform: translateY(-4px) rotate(-8deg); }
+:root[data-theme] :is(.tab, .btn, .theme-swatch) { transition: transform .3s var(--ease), background .3s, color .3s, box-shadow .3s; }
+:root[data-theme] :is(button, a, input):focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+:root[data-theme] .app-header { animation: var(--identity-motion) .8s var(--ease) both; }
+
+/* Observatory: a luminous navigation rail and orbital background. */
+:root[data-theme='aurora'] .app-bg {
+    background: radial-gradient(ellipse at 10% 15%, #6343a630, transparent 55%), radial-gradient(ellipse at 95% 70%, #247d8c20, transparent 55%), var(--bg);
+}
+:root[data-theme='aurora'] .bg-orb-1 {
+    display: block; width: min(68vw, 700px); height: min(68vw, 700px);
+    inset: -180px -240px auto auto; filter: none; opacity: .45;
+    background: transparent; border: 1px solid #b8a4ff55; border-radius: 50%;
+    box-shadow: 0 0 0 65px #b8a4ff08, 0 0 0 130px #b8a4ff05;
+    animation: orbital-drift 16s ease-in-out infinite alternate;
+}
+:root[data-theme='aurora'] .app-title { font-weight: 800; letter-spacing: -.065em; }
+:root[data-theme='aurora'] .tabs { background: linear-gradient(160deg, #201a35, #121322); border-radius: 20px; }
+:root[data-theme='aurora'] .tab { justify-content: flex-start; }
+:root[data-theme='aurora'] .tab.active { background: linear-gradient(105deg, #8c66d43d, #548aab20); box-shadow: inset 3px 0 #c2acff, 0 0 25px #9e79ef20; }
+:root[data-theme='aurora'] .card { border-top: 1px solid #c2acff66; }
+
+/* Atlantic: a floating dock, clear instruments and flowing light. */
+:root[data-theme='ocean'] .app-header { text-align: center; }
+:root[data-theme='ocean'] .app-subtitle { margin-inline: auto; }
+:root[data-theme='ocean'] .app-title { font-weight: 600; letter-spacing: -.055em; }
+:root[data-theme='ocean'] .app-bg { background: radial-gradient(ellipse at 50% 100%, #16758c55, transparent 70%), var(--bg); }
+:root[data-theme='ocean'] .bg-orb-1 {
+    display: block; inset: auto -20% -280px; width: 140%; height: 420px;
+    background: #37c9cf0c; border: 1px solid #7de9e033; border-radius: 45%; filter: none;
+    animation: tidal-drift 12s ease-in-out infinite alternate;
+}
+:root[data-theme='ocean'] .tabs { border-radius: 24px; background: #0b2639ee; backdrop-filter: blur(24px); box-shadow: 0 16px 50px #0005, inset 0 1px #7de9e033; }
+:root[data-theme='ocean'] .tab { border-radius: 18px; }
+:root[data-theme='ocean'] .tab.active { background: #7de9e0; color: #082f3b; box-shadow: 0 0 28px #7de9e036; }
+:root[data-theme='ocean'] .card { border-radius: 18px; border-bottom: 3px solid #56b9bd; }
+:root[data-theme='ocean'] .btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 8px 28px #7de9e033; }
+
+/* Terracotta: an editorial masthead, ruled tabs and warm paper. */
+:root[data-theme='sunset'] .app-container { max-width: 1080px; }
+:root[data-theme='sunset'] .app-header { border-top: 1px solid #efb18b66; border-bottom: 1px solid #efb18b66; padding-block: 30px; margin-bottom: 24px; }
+:root[data-theme='sunset'] .app-title { font-size: clamp(3rem, 8vw, 6rem); font-style: italic; }
+:root[data-theme='sunset'] .app-header-badge { letter-spacing: .2em; }
+:root[data-theme='sunset'] .tabs { padding: 0; border: 0; border-bottom: 1px solid #efb18b55; border-radius: 0; background: transparent; gap: 0; }
+:root[data-theme='sunset'] .tab { border-radius: 0; padding-block: 20px; border-bottom: 3px solid transparent; }
+:root[data-theme='sunset'] .tab.active { background: #efb18b0c; border-color: transparent transparent #efb18b; }
+:root[data-theme='sunset'] .card { border-radius: 2px; border-left: 4px solid #b96f4a; background: linear-gradient(115deg, #392720, #2c201c); }
+:root[data-theme='sunset'] .btn { border-radius: 3px; }
+:root[data-theme='sunset'] .btn:hover:not(:disabled) { transform: translate(3px, -3px); box-shadow: -4px 4px 0 #ab704f66; }
+:root[data-theme='sunset'] .app-bg { background: repeating-linear-gradient(0deg, #efb18b03 0 1px, transparent 1px 5px), radial-gradient(ellipse at 0% 0%, #ce773125, transparent 65%), var(--bg); }
+
+/* Botany: rounded leaves and an asymmetric right-hand garden rail. */
+:root[data-theme='emerald'] .app-header { max-width: 650px; }
+:root[data-theme='emerald'] .app-title { font-weight: 600; letter-spacing: -.06em; }
+:root[data-theme='emerald'] .tabs { border-radius: 32px 8px 32px 8px; padding: 12px; }
+:root[data-theme='emerald'] .tab { border-radius: 22px 6px 22px 6px; justify-content: flex-start; }
+:root[data-theme='emerald'] .tab.active { background: #c9e4a0; color: #1d3026; }
+:root[data-theme='emerald'] .card { border-radius: 40px 12px 40px 12px; border-color: #c9e4a025; }
+:root[data-theme='emerald'] .btn { border-radius: 24px 8px 24px 8px; }
+:root[data-theme='emerald'] .app-bg { background: radial-gradient(ellipse at 90% 15%, #84ab4926, transparent 60%), var(--bg); }
+:root[data-theme='emerald'] .bg-orb-1 {
+    display: block; top: 90px; right: -90px; left: auto; width: 320px; height: 480px;
+    background: linear-gradient(40deg, #8eb85e0a, #c9e4a014); border: 1px solid #c9e4a020;
+    border-radius: 90% 0 90% 0; filter: none;
+    animation: leaf-sway 9s ease-in-out infinite alternate;
+}
+
+/* Pearl: a light iridescent canvas and floating pill navigation. */
+:root[data-theme='pearl'] .app-bg { background: radial-gradient(ellipse at 15% 0%, #e5dcf9, transparent 55%), radial-gradient(ellipse at 95% 50%, #f8e3ec, transparent 65%), #f9f7fc; }
+:root[data-theme='pearl'] .bg-grid { display: none; }
+:root[data-theme='pearl'] .bg-orb { opacity: .16; }
+:root[data-theme='pearl'] .app-header { padding-block: 24px 36px; }
+:root[data-theme='pearl'] .app-title { font-weight: 500; font-size: clamp(3rem, 7vw, 5rem); letter-spacing: -.05em; }
+:root[data-theme='pearl'] .app-title-accent { background: linear-gradient(100deg, #6754a5, #a34f8a); background-clip: text; -webkit-text-fill-color: transparent; }
+:root[data-theme='pearl'] .tabs { width: min(100%, 880px); border-radius: 28px; padding: 8px; background: #ffffffbf; backdrop-filter: blur(20px); border: 1px solid #fff; box-shadow: 0 14px 40px #6754a51c; }
+:root[data-theme='pearl'] .tab { border-radius: 22px; }
+:root[data-theme='pearl'] .tab::before { display: none; }
+:root[data-theme='pearl'] .tab.active { background: var(--gradient-primary); color: #fff; box-shadow: 0 6px 18px #6754a530; }
+:root[data-theme='pearl'] .card { border-radius: 30px; background: #ffffffdb; border: 1px solid #fff; box-shadow: 0 18px 60px #6754a512; }
+:root[data-theme='pearl'] .card::before, :root[data-theme='pearl'] .card::after { display: none; }
+:root[data-theme='pearl'] .btn { border-radius: 999px; background: var(--gradient-primary); color: #fff; }
+:root[data-theme='pearl'] .btn-secondary { background: #f0eaf7; color: #6754a5; }
+:root[data-theme='pearl'] .theme-switcher { background: #ffffffcc; }
+
+/* Classic: a precise blue and white workspace with a top navigation rule. */
+:root[data-theme='classic'] .app-container { max-width: 1120px; }
+:root[data-theme='classic'] .app-header { text-align: left; padding: 12px 0 28px; margin-bottom: 0; border-bottom: 2px solid #294faa; }
+:root[data-theme='classic'] .app-header-badge { display: inline-flex; background: transparent; padding-left: 0; border: 0; color: #536078; box-shadow: none; }
+:root[data-theme='classic'] .app-title { background: none; -webkit-text-fill-color: currentColor; color: #182e59; font-size: clamp(2.6rem, 6vw, 3.8rem); letter-spacing: -.04em; }
+:root[data-theme='classic'] .app-title-accent { color: #294faa; -webkit-text-fill-color: currentColor; }
+:root[data-theme='classic'] .tabs { border-radius: 0 0 12px 12px; padding: 6px; margin-bottom: 24px; }
+:root[data-theme='classic'] .tab { border-radius: 6px; }
+:root[data-theme='classic'] .tab-number { display: inline; font-variant-numeric: tabular-nums; }
+:root[data-theme='classic'] .card { border-radius: 12px; border: 1px solid #dce2ed; box-shadow: 0 8px 24px #182e5908; }
+:root[data-theme='classic'] .btn { background: #294faa; border-radius: 6px; }
+:root[data-theme='classic'] .btn-secondary { background: #eef2f8; color: #294faa; }
+:root[data-theme='classic'] .btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 5px 0 #183575; }
+
+@media (min-width: 1080px) {
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .app-container {
+        display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 36px;
+        grid-template-rows: auto auto auto 1fr auto; max-width: 1380px; align-items: start;
+    }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .app-topbar { grid-column: 1 / -1; }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .app-header { grid-column: 2; grid-row: 2; }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .tabs {
+        grid-column: 1; grid-row: 2 / 6; display: flex; flex-direction: column;
+        position: sticky; top: 28px; width: 100%; margin: 16px 0 0;
+    }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .tab { flex: 0 0 auto; padding: 18px 14px; text-align: left; }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .backend-status { grid-column: 2; grid-row: 3; max-width: 100%; }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .content { grid-column: 2; grid-row: 4; }
+    :root:is([data-theme='aurora'], [data-theme='emerald']) .app-footer { grid-column: 2; grid-row: 5; }
+    :root[data-theme='emerald'] .app-container { grid-template-columns: minmax(0, 1fr) 220px; }
+    :root[data-theme='emerald'] :is(.app-header, .backend-status, .content, .app-footer) { grid-column: 1; }
+    :root[data-theme='emerald'] .tabs { grid-column: 2; }
+}
+@media (min-width: 761px) {
+    :root[data-theme='ocean'] { scroll-padding-bottom: 132px; }
+    :root[data-theme='pearl'] { scroll-padding-top: 110px; }
+    :root[data-theme='ocean'] .app-container { padding-bottom: 132px; }
+    :root[data-theme='ocean'] .tabs {
+        position: fixed; z-index: 30; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%;
+        transform: translateX(-50%); width: min(880px, calc(100% - 48px)); margin: 0;
+        animation: dock-arrive .8s var(--ease) both;
+    }
+    :root[data-theme='ocean'] .tab { padding: 18px 12px; }
+    :root[data-theme='pearl'] .tabs { position: sticky; top: 16px; z-index: 20; }
+    :root[data-theme='sunset'] .app-header { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px 32px; align-items: end; }
+    :root[data-theme='sunset'] .app-header-badge { grid-column: 1 / -1; justify-self: start; }
+    :root[data-theme='sunset'] .app-subtitle { border-left: 1px solid #efb18b55; padding-left: 24px; margin: 0 0 10px; }
+}
+@media (max-width: 760px) {
+    :root[data-theme] .app-container { padding: 18px 14px max(24px, env(safe-area-inset-bottom)); }
+    :root[data-theme] .app-topbar { justify-content: center; }
+    :root[data-theme] .theme-switcher { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px 12px; }
+    :root[data-theme] .theme-switcher-list { gap: 6px; flex-wrap: wrap; justify-content: center; }
+    :root[data-theme] .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    :root[data-theme] .tab { padding: 13px 10px; font-size: .8rem; gap: 6px; }
+    :root[data-theme] .tab-label { overflow-wrap: anywhere; }
+    :root[data-theme] .app-header { padding-block: 18px 26px; }
+    :root[data-theme] .app-subtitle { font-size: .9rem; }
+    :root[data-theme='sunset'] .tabs { gap: 0; }
+    :root[data-theme='sunset'] .tab { border-bottom-width: 2px; }
+    :root[data-theme='emerald'] .card { border-radius: 26px 8px 26px 8px; }
+    :root[data-theme='pearl'] .card { border-radius: 22px; }
+    :root[data-theme] .card { padding: 22px 16px; }
+    :root[data-theme='ocean'] .tabs { border-radius: 20px; }
+}
+@media (max-width: 380px) {
+    :root[data-theme] .theme-switcher-label { flex-basis: 100%; text-align: center; }
+    :root[data-theme] .tab-number { display: none; }
+    :root[data-theme] .app-container { padding-inline: 10px; }
+}
+
+@keyframes observatory-arrive { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes atlantic-arrive { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes terracotta-arrive { from { opacity: 0; transform: translateY(22px) rotate(.6deg); } to { opacity: 1; transform: none; } }
+@keyframes botanical-arrive { from { opacity: 0; transform: translateX(-26px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes pearl-arrive { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes classic-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes dock-arrive { from { opacity: 0; transform: translate(-50%, 40px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes orbital-drift { from { transform: translate(0, 0) rotate(-15deg); } to { transform: translate(-60px, 45px) rotate(15deg); } }
+@keyframes tidal-drift { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-60px) rotate(4deg); } }
+@keyframes leaf-sway { from { transform: rotate(-12deg) translateY(0); } to { transform: rotate(6deg) translateY(28px); } }
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme] *, :root[data-theme] *::before, :root[data-theme] *::after {
+        animation: none !important; transition: none !important; scroll-behavior: auto !important;
+    }
+}

@@ -2,32 +2,32 @@ export const THEMES = [
     {
         id: 'aurora',
         label: 'Обсерватория',
-        colors: ['#8b5cf6', '#22d3ee', '#f472b6'],
+        colors: ['#c2acff', '#6343a6', '#17152c'],
     },
     {
         id: 'ocean',
         label: 'Атлантика',
-        colors: ['#0ea5e9', '#14b8a6', '#60a5fa'],
+        colors: ['#7de9e0', '#16758c', '#102e3c'],
     },
     {
         id: 'sunset',
         label: 'Терракота',
-        colors: ['#db2777', '#f97316', '#fbbf24'],
+        colors: ['#ffc293', '#b96f4a', '#35221e'],
     },
     {
         id: 'emerald',
         label: 'Ботаника',
-        colors: ['#10b981', '#14b8a6', '#84cc16'],
+        colors: ['#c9e4a0', '#84ab49', '#1d3026'],
     },
     {
         id: 'pearl',
         label: 'Жемчуг',
-        colors: ['#6366f1', '#ec4899', '#38bdf8'],
+        colors: ['#6754a5', '#a34f8a', '#f9f7fc'],
     },
     {
         id: 'classic',
         label: 'Классика',
-        colors: ['#6366f1', '#8b5cf6', '#f3f4f6'],
+        colors: ['#294faa', '#182e59', '#edf1f7'],
     },
 ];
 

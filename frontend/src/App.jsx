@@ -15,6 +15,7 @@ import { useTheme } from './hooks/useTheme';
 import './App.css';
 import './features/theme/studio.css';
 import './components/solver/variant-actions.css';
+import './features/theme/identities.css';
 
 const APP_TABS = [
     { id: 'instructions', label: 'О платформе' },

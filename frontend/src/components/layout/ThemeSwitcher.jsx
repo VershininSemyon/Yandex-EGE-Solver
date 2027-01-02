@@ -2,7 +2,9 @@ import { THEMES } from '../../features/theme/themes';
 
 export const ThemeSwitcher = ({ activeTheme, onThemeChange }) => (
     <div className="theme-switcher" role="group" aria-label="Выбор темы">
-        <span className="theme-switcher-label">Тема</span>
+        <span className="theme-switcher-label">
+            {THEMES.find((theme) => theme.id === activeTheme)?.label || 'Тема'}
+        </span>
         <div className="theme-switcher-list">
             {THEMES.map((theme) => {
                 const isActive = theme.id === activeTheme;
