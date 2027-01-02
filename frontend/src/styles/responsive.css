@@ -1,0 +1,228 @@
+/* =========================
+   Tablet / smaller
+   ========================= */
+
+@media (max-width: 760px) {
+    .tabs {
+        max-width: 100%;
+    }
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 640px) {
+    .app-topbar {
+        margin-bottom: 0.75rem;
+    }
+
+    .theme-switcher {
+        gap: 0.45rem;
+        padding: 0.32rem 0.4rem 0.32rem 0.65rem;
+    }
+
+    .theme-switcher-label {
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+    }
+
+    .theme-swatch {
+        width: 26px;
+        height: 26px;
+    }
+
+    .theme-swatch-dot {
+        width: 16px;
+        height: 16px;
+    }
+
+    .app-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.15rem 1rem 1.5rem;
+        overflow-x: hidden;
+    }
+
+    .app-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .app-header-badge {
+        margin-bottom: 0.9rem;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.11em;
+    }
+
+    .app-title {
+        font-size: clamp(2.35rem, 13vw, 3.1rem);
+    }
+
+    .app-subtitle {
+        font-size: 0.95rem;
+        padding: 0 0.25rem;
+    }
+
+    /* Вкладки на телефоне располагаются в два столбца. */
+    .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        width: 100%;
+        padding: 0.4rem;
+        margin-bottom: 1.15rem;
+        border-radius: 20px;
+    }
+
+    .tab {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: 0.7rem 0.45rem;
+        border-radius: 14px;
+        font-size: 0.87rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .tab-number {
+        font-size: 0.62rem;
+    }
+
+    .backend-status {
+        width: 100%;
+        margin-bottom: 1.25rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 16px;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        text-align: left;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.25rem;
+        border-radius: 22px;
+        margin-bottom: 1.25rem;
+    }
+
+    .text-muted {
+        font-size: 0.93rem;
+        margin-bottom: 1.4rem;
+    }
+
+    .input-field {
+        padding: 0.9rem 0.95rem;
+        font-size: 16px; /* без автозума на iOS */
+    }
+
+    .btn {
+        padding: 0.95rem 1.1rem;
+        border-radius: 14px;
+    }
+
+    .result-container {
+        margin-top: 1.75rem;
+        padding-top: 1.75rem;
+    }
+
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-card {
+        padding: 1rem;
+    }
+
+    .answer-badge-long {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.78rem;
+    }
+
+    .task-text {
+        font-size: 0.93rem;
+    }
+
+    .task-solve-text {
+        padding: 0.85rem;
+    }
+
+    .rate-limit-notice {
+        padding: 1.15rem;
+        border-radius: 18px;
+    }
+
+    .modal {
+        padding: 1.2rem;
+        border-radius: 22px;
+    }
+
+    .payment-summary {
+        padding: 0.9rem;
+    }
+
+    .payment-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .app-footer {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* =========================
+   Very small screens
+   ========================= */
+
+@media (max-width: 380px) {
+    .app-container {
+        padding: 0.85rem;
+    }
+
+    .tabs {
+        gap: 0.3rem;
+        padding: 0.3rem;
+    }
+
+    .tab {
+        padding: 0.62rem 0.3rem;
+        font-size: 0.78rem;
+    }
+
+    .tab-number {
+        display: none;
+    }
+
+    .card {
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    .app-title {
+        font-size: 2.2rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.88rem;
+    }
+
+    .app-header-badge {
+        font-size: 0.62rem;
+    }
+
+    .task-info-toggle {
+        align-items: flex-start;
+        font-size: 0.88rem;
+    }
+
+    .payment-summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+

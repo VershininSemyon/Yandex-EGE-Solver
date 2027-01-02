@@ -1,0 +1,78 @@
+/* =========================
+   Toggle
+   ========================= */
+
+.task-info-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.35rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.25s var(--ease);
+}
+
+.task-info-toggle:hover {
+    color: var(--hover-text);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 48px;
+    height: 28px;
+}
+
+.toggle-switch input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--surface-rgb), 0.12);
+    border: 1px solid rgba(var(--surface-rgb), 0.14);
+    border-radius: 999px;
+    transition:
+        background 0.3s var(--ease),
+        border-color 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.32s var(--ease);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--gradient-button);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 0 22px -6px rgba(var(--indigo-rgb), 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+

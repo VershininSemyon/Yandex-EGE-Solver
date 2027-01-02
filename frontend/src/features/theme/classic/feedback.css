@@ -1,0 +1,24 @@
+[data-theme="classic"] .rate-limit-notice {
+    padding: 1.25rem;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .rate-limit-image {
+    max-width: 320px;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .rate-limit-title,
+[data-theme="classic"] .rate-limit-message {
+    color: var(--error);
+}
+
+[data-theme="classic"] .rate-limit-countdown {
+    color: var(--text-main);
+}
+

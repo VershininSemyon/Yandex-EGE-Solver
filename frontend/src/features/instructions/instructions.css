@@ -1,0 +1,84 @@
+.instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.instructions-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.instructions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(var(--border-rgb), 0.2);
+}
+
+.instructions-section-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.instructions-text {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.instructions-code {
+    display: block;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(var(--border-rgb), 0.2);
+    border-radius: var(--radius-sm);
+    background: rgba(var(--surface-rgb), 0.45);
+    color: var(--text-main);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.instructions-text code {
+    color: var(--focus-ring);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+}
+
+.instructions-download {
+    display: flex;
+}
+
+.instructions-download .btn {
+    width: auto;
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+}
+
+.instructions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.3rem;
+    color: var(--text-soft);
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+.instructions-list code {
+    color: var(--focus-ring);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+}
+

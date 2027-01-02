@@ -1,0 +1,96 @@
+/* =========================
+   Animated background
+   ========================= */
+
+.app-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            120% 80% at 50% -10%,
+            var(--bg-glow-a),
+            transparent 60%
+        ),
+        radial-gradient(
+            80% 60% at 100% 100%,
+            var(--bg-glow-b),
+            transparent 65%
+        ),
+        var(--bg);
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(var(--grid-rgb), 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--grid-rgb), 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(
+        ellipse 85% 70% at 50% 35%,
+        #000 20%,
+        transparent 78%
+    );
+    -webkit-mask-image: radial-gradient(
+        ellipse 85% 70% at 50% 35%,
+        #000 20%,
+        transparent 78%
+    );
+}
+
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    animation: orbFloat 32s ease-in-out infinite alternate;
+}
+
+.bg-orb-1 {
+    width: 42rem;
+    height: 42rem;
+    top: -16rem;
+    left: -12rem;
+    background: radial-gradient(
+        circle,
+        rgba(var(--primary-hover-rgb), 0.9),
+        rgba(var(--indigo-deep-rgb), 0.25) 45%,
+        transparent 70%
+    );
+}
+
+.bg-orb-2 {
+    width: 36rem;
+    height: 36rem;
+    top: -8rem;
+    right: -12rem;
+    background: radial-gradient(
+        circle,
+        rgba(var(--cyan-deep-rgb), 0.62),
+        rgba(var(--blue-rgb), 0.18) 48%,
+        transparent 72%
+    );
+    animation-duration: 38s;
+    animation-delay: -8s;
+}
+
+.bg-orb-3 {
+    width: 34rem;
+    height: 34rem;
+    bottom: -18rem;
+    left: 38%;
+    background: radial-gradient(
+        circle,
+        rgba(var(--pink-rgb), 0.42),
+        rgba(var(--purple-2-rgb), 0.16) 46%,
+        transparent 72%
+    );
+    animation-duration: 44s;
+    animation-delay: -15s;
+}
+

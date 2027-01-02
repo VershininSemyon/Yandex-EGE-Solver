@@ -1,0 +1,91 @@
+/* =========================
+   Classic — original light theme (last commit)
+   ========================= */
+
+[data-theme="classic"] {
+    color-scheme: light;
+
+    --bg-deep: #f3f4f6;
+    --bg: #f3f4f6;
+    --bg-glow-a: transparent;
+    --bg-glow-b: transparent;
+
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-rgb: 99, 102, 241;
+    --primary-hover-rgb: 79, 70, 229;
+    --primary-light-rgb: 129, 140, 248;
+    --lavender-rgb: 139, 92, 246;
+    --indigo-rgb: 99, 102, 241;
+    --indigo-deep-rgb: 79, 70, 229;
+    --indigo-light-rgb: 99, 102, 241;
+    --cyan: #8b5cf6;
+    --cyan-rgb: 139, 92, 246;
+    --cyan-light-rgb: 167, 139, 250;
+    --cyan-deep-rgb: 124, 58, 237;
+    --pink-rgb: 139, 92, 246;
+    --purple-2-rgb: 139, 92, 246;
+    --blue-rgb: 99, 102, 241;
+    --sky-rgb: 99, 102, 241;
+    --amber: #f59e0b;
+    --amber-rgb: 245, 158, 11;
+    --error: #ef4444;
+    --error-rgb: 239, 68, 68;
+    --success: #10b981;
+    --success-rgb: 16, 185, 129;
+    --emerald-rgb: 16, 185, 129;
+    --grid-rgb: 203, 213, 225;
+    --border-rgb: 203, 213, 225;
+    --surface-rgb: 15, 23, 42;
+
+    --text-main: #1f2937;
+    --text-soft: #374151;
+    --text-muted: #6b7280;
+    --heading-color: #1f2937;
+    --soft-heading: #1f2937;
+    --section-title: #6366f1;
+    --task-text: #374151;
+    --footer-text: #6b7280;
+    --badge-text: #4f46e5;
+    --label-text: #374151;
+    --primary-light-text: #4f46e5;
+    --input-placeholder: #9ca3af;
+    --warning-text: #92400e;
+    --success-text: #065f46;
+    --error-text: #ef4444;
+    --error-text-soft: #ef4444;
+    --danger-text-soft: #ef4444;
+    --link: #6366f1;
+    --link-hover: #4f46e5;
+    --focus-ring: #6366f1;
+    --hover-text: #4f46e5;
+
+    --card-gradient: #ffffff;
+    --card-border: #e5e7eb;
+    --tab-bar-bg: #ffffff;
+    --input-bg: #ffffff;
+    --input-bg-hover: #ffffff;
+    --input-bg-focus: #ffffff;
+    --input-autofill-bg: #ffffff;
+    --input-shadow: transparent;
+    --modal-overlay-bg: rgba(15, 23, 42, 0.55);
+    --modal-gradient: #ffffff;
+    --code-bg: #f1f5f9;
+    --switcher-bg: #ffffff;
+    --switcher-border: #e5e7eb;
+
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --gradient-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --gradient-button: #6366f1;
+    --gradient-badge: #6366f1;
+    --gradient-badge-alt: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --gradient-success: rgba(16, 185, 129, 0.12);
+
+    --shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+

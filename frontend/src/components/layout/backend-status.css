@@ -1,0 +1,50 @@
+/* =========================
+   Backend status
+   ========================= */
+
+.backend-status {
+    --status-color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.75rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: center;
+    overflow-wrap: break-word;
+    animation: riseIn 0.7s 0.1s var(--ease) both;
+}
+
+.backend-status::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--status-color);
+    box-shadow: 0 0 12px var(--status-color);
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+.backend-status-unavailable {
+    --status-color: var(--amber);
+    color: var(--warning-text);
+    background: rgba(var(--amber-rgb), 0.09);
+    border: 1px solid rgba(var(--amber-rgb), 0.28);
+    box-shadow: 0 14px 34px -24px rgba(var(--amber-rgb), 0.7);
+}
+
+.backend-status-available {
+    --status-color: var(--success);
+    color: var(--success-text);
+    background: rgba(var(--success-rgb), 0.09);
+    border: 1px solid rgba(var(--success-rgb), 0.26);
+    box-shadow: 0 14px 34px -24px rgba(var(--success-rgb), 0.7);
+}
+

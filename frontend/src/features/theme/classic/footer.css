@@ -1,0 +1,15 @@
+[data-theme="classic"] .app-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top-color: #e5e7eb;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: normal;
+}
+
+[data-theme="classic"] .theme-switcher {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+

@@ -1,0 +1,25 @@
+/* =========================
+   App shell
+   ========================= */
+
+.app-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2rem) 2rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.app-topbar {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+    animation: riseIn 0.6s var(--ease) both;
+}
+

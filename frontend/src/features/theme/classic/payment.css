@@ -1,0 +1,26 @@
+[data-theme="classic"] .payment-summary {
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .payment-price {
+    color: var(--primary);
+    background: none;
+    -webkit-text-fill-color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+[data-theme="classic"] .payment-success-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--success);
+    box-shadow: none;
+    animation: none;
+}
+

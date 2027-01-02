@@ -1,0 +1,57 @@
+/* =========================
+   Rate limit
+   ========================= */
+
+.rate-limit-notice {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(var(--amber-rgb), 0.1),
+            rgba(var(--pink-rgb), 0.08)
+        );
+    border: 1px solid rgba(var(--amber-rgb), 0.26);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px -30px rgba(var(--amber-rgb), 0.45);
+    text-align: center;
+    overflow: hidden;
+}
+
+.rate-limit-image {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+.rate-limit-text {
+    min-width: 0;
+}
+
+.rate-limit-title {
+    margin-bottom: 0.25rem;
+    color: var(--warning-text);
+    font-weight: 700;
+}
+
+.rate-limit-message {
+    margin-bottom: 0.25rem;
+    color: var(--danger-text-soft);
+    font-weight: 700;
+    overflow-wrap: break-word;
+}
+
+.rate-limit-countdown {
+    color: var(--text-soft);
+    font-weight: 500;
+    overflow-wrap: break-word;
+}
+

@@ -1,0 +1,66 @@
+[data-theme="classic"] .task-info-toggle {
+    margin-top: 1.25rem;
+    font-weight: 600;
+}
+
+[data-theme="classic"] .toggle-slider {
+    background: #cbd5e1;
+    border: none;
+    box-shadow: none;
+    transition: background-color 0.2s;
+}
+
+[data-theme="classic"] .toggle-slider::before {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="classic"] .toggle-switch input:checked + .toggle-slider {
+    background: var(--primary);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .result-container {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top-color: #e5e7eb;
+}
+
+[data-theme="classic"] .variant-title {
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+[data-theme="classic"] .variant-title::before {
+    display: none;
+}
+
+[data-theme="classic"] .kompege-submission {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+    box-shadow: none;
+}
+
+[data-theme="classic"] .kompege-confirm-summary {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+}
+
+[data-theme="classic"] .instructions-section {
+    border-top-color: #e5e7eb;
+}
+
+[data-theme="classic"] .instructions-code {
+    background: #f8fafc;
+    border-color: #e5e7eb;
+}
+
+[data-theme="classic"] .kompege-submission-actions .btn,
+[data-theme="classic"] .kompege-modal-actions .btn {
+    padding: 0.75rem 1rem;
+}
+

@@ -1,0 +1,12 @@
+[data-theme="classic"] .subscription-offer-link {
+    padding: 0;
+    color: var(--primary);
+    text-decoration-color: currentColor;
+    text-shadow: none;
+}
+
+[data-theme="classic"] .subscription-offer-link:hover {
+    color: var(--primary-hover);
+    text-shadow: none;
+}
+

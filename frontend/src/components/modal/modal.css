@@ -1,0 +1,104 @@
+/* =========================
+   Modal / Subscription
+   ========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--modal-overlay-bg);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    overflow-y: auto;
+    animation: modalOverlayIn 0.28s ease-out both;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1.25rem, 4vw, 1.85rem);
+    background: var(--modal-gradient);
+    border: 1px solid var(--border-strong);
+    border-radius: 28px;
+    box-shadow:
+        0 40px 100px -30px rgba(0, 0, 0, 0.95),
+        0 0 60px -24px rgba(var(--primary-hover-rgb), 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    overflow-y: auto;
+    animation: modalIn 0.36s var(--ease) both;
+}
+
+.modal::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(var(--lavender-rgb), 0.9),
+        rgba(var(--cyan-light-rgb), 0.8),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+}
+
+.modal-title {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--heading-color);
+}
+
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(var(--surface-rgb), 0.04);
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color 0.25s var(--ease),
+        background-color 0.25s var(--ease),
+        border-color 0.25s var(--ease),
+        transform 0.25s var(--ease);
+}
+
+.modal-close:hover {
+    background: rgba(var(--error-rgb), 0.12);
+    border-color: rgba(var(--error-rgb), 0.35);
+    color: var(--error-text-soft);
+    transform: rotate(90deg);
+}
+
+.modal-close:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.modal-body {
+    min-width: 0;
+}
+

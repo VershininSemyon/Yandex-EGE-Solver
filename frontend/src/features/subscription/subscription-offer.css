@@ -1,0 +1,40 @@
+.subscription-offer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    text-align: center;
+}
+
+.subscription-offer-link {
+    padding: 0.1rem 0.2rem;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--focus-ring);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--indigo-light-rgb), 0.45);
+    text-underline-offset: 3px;
+    transition:
+        color 0.25s var(--ease),
+        text-decoration-color 0.25s var(--ease),
+        text-shadow 0.25s var(--ease);
+}
+
+.subscription-offer-link:hover {
+    color: var(--soft-heading);
+    text-decoration-color: currentColor;
+    text-shadow: 0 0 18px rgba(var(--indigo-light-rgb), 0.65);
+}
+
+.subscription-offer-link:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+

@@ -1,0 +1,43 @@
+[data-theme="classic"] .modal-overlay {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+[data-theme="classic"] .modal {
+    max-width: 480px;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+}
+
+[data-theme="classic"] .modal::before {
+    display: none;
+}
+
+[data-theme="classic"] .modal-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+[data-theme="classic"] .modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+[data-theme="classic"] .modal-close:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+    transform: none;
+}
+
